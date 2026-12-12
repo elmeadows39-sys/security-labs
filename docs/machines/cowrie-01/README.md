@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Role** | SSH honeypot exposed to the internet, alongside [dionaea-01](dionaea-01.md) |
+| **Role** | SSH honeypot exposed to the internet, alongside [dionaea-01](../dionaea-01/) |
 | **Type** | Proxmox LXC 108 on `lab-pve` (**unprivileged**) |
 | **OS** | Debian 12 |
 | **Resources** | 1 vCPU · 512 MB RAM · 8 GB disk |
@@ -20,16 +20,16 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 - **DMZ in both directions.** OPNsense blocks the DMZ from every private network, and blocks the house LAN and the Trusted VLAN from the DMZ. One narrow rule lets Uptime Kuma health-check port 2222.
 - **One port forward.** WAN TCP 22 goes to `192.168.30.10:2222` and is logged. The firewall's own SSH server is disabled, so nothing real listens on 22.
 - **Public DNS resolvers** (9.9.9.9 / 1.1.1.1). The DMZ never touches the internal Pi-holes.
-- **No stock identity.** The default hostname `svr04` is a well-known Cowrie giveaway. It's now `web01`, with a current Debian 12 kernel string ([write-up](../cowrie-fingerprinting-writeup.md)).
+- **No stock identity.** The default hostname `svr04` is a well-known Cowrie giveaway. It's now `web01`, with a current Debian 12 kernel string ([write-up](fingerprinting.md)).
 - **Pinned to `lab-pve`.** Only lab-pve's switch port carries VLAN 30.
 
 ## History
 
 | When | Change |
 |---|---|
-| May 2026 | Built on the flat network, Cowrie 2.9 ([original setup doc](../cowrie-setup.md)), then moved to the DMZ (VLAN 30) |
+| May 2026 | Built on the flat network, Cowrie 2.9 ([original setup doc](setup.md)), then moved to the DMZ (VLAN 30) |
 | Oct 23 | DMZ isolated from the LAN and Trusted networks |
-| Oct 29 | **Exposed to the internet**: scanners in one minute, a cryptominer in 24 hours ([write-up](../cowrie-honeypot-goes-live.md)) |
+| Oct 29 | **Exposed to the internet**: scanners in one minute, a cryptominer in 24 hours ([write-up](goes-live.md)) |
 | Oct 30 | Fresh install on Cowrie 3.x |
 | Nov–Dec | Kept current with each release (3.1.5 → 3.1.11), using a snapshot → upgrade → traffic check → delete-snapshot routine |
 | Dec 6 | Identity changed `svr04` → `web01`; fingerprinting study |
@@ -71,4 +71,4 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 
 ## Related
 
-[dionaea-01](dionaea-01.md) · [wazuh-04](wazuh-04.md) · [opnsense-01](opnsense-01.md) · [uptime-kuma-01](uptime-kuma-01.md) · [pbs-01](pbs-01.md) · [lab-pve](lab-pve.md)
+[dionaea-01](../dionaea-01/) · [wazuh-04](../wazuh-04/) · [opnsense-01](../opnsense-01/) · [uptime-kuma-01](../uptime-kuma-01/) · [pbs-01](../pbs-01/) · [lab-pve](../lab-pve/)

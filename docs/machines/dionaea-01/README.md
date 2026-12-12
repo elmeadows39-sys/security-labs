@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Role** | Second honeypot (malware capture), alongside [cowrie-01](cowrie-01.md) |
+| **Role** | Second honeypot (malware capture), alongside [cowrie-01](../cowrie-01/) |
 | **Type** | Proxmox VM 116 on `lab-pve` |
 | **OS** | Debian 13 (trixie), kernel 6.12 |
 | **Resources** | 2 vCPU · 2 GB RAM · 16 GB disk (local-lvm) |
@@ -71,4 +71,4 @@ Still to do:
 
 ## Related
 
-[cowrie-01](cowrie-01.md) · [wazuh-04](wazuh-04.md) · [opnsense-01](opnsense-01.md) · [uptime-kuma-01](uptime-kuma-01.md) · [pbs-01](pbs-01.md) · [lab-pve](lab-pve.md)
+[cowrie-01](../cowrie-01/) · [wazuh-04](../wazuh-04/) · [opnsense-01](../opnsense-01/) · [uptime-kuma-01](../uptime-kuma-01/) · [pbs-01](../pbs-01/) · [lab-pve](../lab-pve/)

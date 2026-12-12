@@ -177,7 +177,7 @@ Custom detection rules written and confirmed firing in Wazuh with MITRE ATT&CK t
 
 ## Recently Completed
 
-- **Honeypot on the Internet** — Cowrie exposed on WAN port 22; scanners within a minute, password spraying within hours, and a Linux XMRig cryptominer captured and identified by hash within a day. Wazuh rules retuned after the first real traffic. ([write-up](docs/cowrie-honeypot-goes-live.md))
+- **Honeypot on the Internet** — Cowrie exposed on WAN port 22; scanners within a minute, password spraying within hours, and a Linux XMRig cryptominer captured and identified by hash within a day. Wazuh rules retuned after the first real traffic. ([write-up](docs/machines/cowrie-01/goes-live.md))
 - **OPNsense 26.7 Upgrade** — 26.1 (end of life) → 26.7.7, closing a critical PHP remote-code-execution advisory; ZFS snapshot as the rollback, all services verified afterwards.
 - **Dedicated OPNsense Hardware** — HP Z240 replaced the OPNsense VM as the edge router, removing the double NAT and the firewall's dependency on the hypervisor. ([write-up](docs/z240-edge-cutover.md))
 - **Proxmox Host off the Flat Network** — lab-pve moved onto VLAN 10; NFS now stays inside one VLAN with no routing.
@@ -204,23 +204,23 @@ Custom detection rules written and confirmed firing in Wazuh with MITRE ATT&CK t
 ### Infrastructure
 - [Pi-hole + Unbound](docs/pihole-unbound-setup.md)
 - [WireGuard (wg-easy)](docs/wireguard-setup.md)
-- [HDD Partition Layout](docs/hdd-partition-layout.md)
+- [HDD Partition Layout](docs/machines/lab-pve/hdd-layout.md)
 - [Domain + Wildcard Cert Migration](docs/domain-cert-migration.md)
-- [Portainer](docs/portainer-setup.md)
+- [Portainer](docs/machines/actual-01/portainer-setup.md)
 - [IoT VLAN 20 — Isolated Wi-Fi for Smart Devices](docs/iot-vlan20-build.md)
 - [Z240 Edge Cutover — OPNsense on Dedicated Hardware](docs/z240-edge-cutover.md)
 - VLAN Migration Template *(coming soon)*
 
 ### Security
-- [Wazuh SIEM](docs/wazuh-setup.md)
-- [Cowrie Honeypot](docs/cowrie-setup.md)
-- [Cowrie Honeypot Goes Live — First 24 Hours on the Internet](docs/cowrie-honeypot-goes-live.md)
+- [Wazuh SIEM](docs/machines/wazuh-04/setup.md)
+- [Cowrie Honeypot](docs/machines/cowrie-01/setup.md)
+- [Cowrie Honeypot Goes Live — First 24 Hours on the Internet](docs/machines/cowrie-01/goes-live.md)
 - [Active Directory Attack Lab — Brute Force & Kerberoasting](docs/ad-kerberoasting-lab.md)
 - [VirusTotal FIM Integration](docs/virustotal-fim-integration.md)
 - [Router Replacement & OPNsense Routing Fix](docs/router-replacement-opnsense-routing.md)
 - [Z240 Cutover Attempt & Edge Router Failure](docs/z240-cutover-and-edge-router-failure.md)
 
 ### Monitoring & Apps
-- [Uptime Kuma](docs/uptime-kuma-setup.md)
-- [Nextcloud AIO](docs/nextcloud-setup.md)
-- [Immich](docs/immich-setup.md)
+- [Uptime Kuma](docs/machines/uptime-kuma-01/setup.md)
+- [Nextcloud AIO](docs/machines/nextcloud-aio-02/setup.md)
+- [Immich](docs/machines/immich-01/setup.md)

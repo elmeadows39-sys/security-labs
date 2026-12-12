@@ -49,7 +49,7 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 | 100070 | Suricata MALWARE / COINMINER / CNC / TROJAN / ATTACK_RESPONSE from the firewall | **10** |
 | 100100 / 100101 | Dionaea base match / accepted connection (Kuma's checks filtered out) | 0 / 3 |
 | 100030 | VirusTotal false-positive suppression | 0 |
-| 100010 / 100020 | RDP brute force / Kerberoasting ([AD lab](../ad-kerberoasting-lab.md), retired) | 12 |
+| 100010 / 100020 | RDP brute force / Kerberoasting ([AD lab](../../ad-kerberoasting-lab.md), retired) | 12 |
 
 **Malware sample review:** `vt-review.py` scans recent Cowrie alerts for hashes that aren't on the known list, looks each one up on VirusTotal by hash (nothing is uploaded), and prints lines ready to paste into the list. New samples alert once; repeats stay quiet.
 
@@ -57,9 +57,9 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 
 | When | Change |
 |---|---|
-| Feb–Mar 2026 | Three failed builds: a broken upgrade, a 50 GB disk that was too small, and an indexer on NFS. wazuh-04 was the fourth try ([original build](../wazuh-setup.md)) |
+| Feb–Mar 2026 | Three failed builds: a broken upgrade, a 50 GB disk that was too small, and an indexer on NFS. wazuh-04 was the fourth try ([original build](setup.md)) |
 | May | Moved to VLAN 10; AD attack lab rules |
-| Oct 30 | Honeypot rule overhaul after going live ([write-up](../cowrie-honeypot-goes-live.md)) |
+| Oct 30 | Honeypot rule overhaul after going live ([write-up](../cowrie-01/goes-live.md)) |
 | Nov | Suricata → Wazuh working; known-sample CDB list; `vt-review.py` |
 | Nov–Dec | 4.14.8 → 4.14.10 → **4.14.11** (server, then every agent) |
 | Dec 11 | Dionaea rules; first Dionaea alert |
@@ -87,4 +87,4 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 
 ## Related
 
-[cowrie-01](cowrie-01.md) · [dionaea-01](dionaea-01.md) · [opnsense-01](opnsense-01.md) · [lab-pve](lab-pve.md) · [pbs-01](pbs-01.md) · [uptime-kuma-01](uptime-kuma-01.md)
+[cowrie-01](../cowrie-01/) · [dionaea-01](../dionaea-01/) · [opnsense-01](../opnsense-01/) · [lab-pve](../lab-pve/) · [pbs-01](../pbs-01/) · [uptime-kuma-01](../uptime-kuma-01/)

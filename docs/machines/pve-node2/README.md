@@ -12,8 +12,8 @@
 
 | ID | Name | Type | Why it's here |
 |---|---|---|---|
-| 103 | [uptime-kuma-01](uptime-kuma-01.md) | LXC | The monitor shouldn't live on the host it monitors. From here, a whole-host outage on lab-pve still raises an alert |
-| 111 | [pihole-02](pihole-02.md) | LXC | Second DNS server (Pi-hole + its own Unbound). The house keeps resolving when lab-pve reboots |
+| 103 | [uptime-kuma-01](../uptime-kuma-01/) | LXC | The monitor shouldn't live on the host it monitors. From here, a whole-host outage on lab-pve still raises an alert |
+| 111 | [pihole-02](../pihole-02/) | LXC | Second DNS server (Pi-hole + its own Unbound). The house keeps resolving when lab-pve reboots |
 
 ## Design decisions
 
@@ -46,4 +46,4 @@
 
 ## Related
 
-[lab-pve](lab-pve.md) · [pve-node3](pve-node3.md) · [uptime-kuma-01](uptime-kuma-01.md) · [pihole-02](pihole-02.md)
+[lab-pve](../lab-pve/) · [pve-node3](../pve-node3/) · [uptime-kuma-01](../uptime-kuma-01/) · [pihole-02](../pihole-02/)
