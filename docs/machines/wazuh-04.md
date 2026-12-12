@@ -57,7 +57,7 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 
 | When | Change |
 |---|---|
-| Feb–Mar 2026 | Three failed builds: a broken upgrade, a 50 GB disk that was too small, and an indexer on NFS. wazuh-04 was the fourth try ([original build](../wazuh-04.md)) |
+| Feb–Mar 2026 | Three failed builds: a broken upgrade, a 50 GB disk that was too small, and an indexer on NFS. wazuh-04 was the fourth try ([original build](../wazuh-setup.md)) |
 | May | Moved to VLAN 10; AD attack lab rules |
 | Oct 30 | Honeypot rule overhaul after going live ([write-up](../cowrie-honeypot-goes-live.md)) |
 | Nov | Suricata → Wazuh working; known-sample CDB list; `vt-review.py` |

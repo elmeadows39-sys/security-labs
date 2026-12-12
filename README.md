@@ -212,7 +212,7 @@ Custom detection rules written and confirmed firing in Wazuh with MITRE ATT&CK t
 - VLAN Migration Template *(coming soon)*
 
 ### Security
-- [Wazuh SIEM](docs/wazuh-04.md)
+- [Wazuh SIEM](docs/wazuh-setup.md)
 - [Cowrie Honeypot](docs/cowrie-setup.md)
 - [Cowrie Honeypot Goes Live — First 24 Hours on the Internet](docs/cowrie-honeypot-goes-live.md)
 - [Active Directory Attack Lab — Brute Force & Kerberoasting](docs/ad-kerberoasting-lab.md)
