@@ -10,6 +10,7 @@ One page per machine in the lab: what it is, how it's built, how it's monitored 
 | [lab-pve](lab-pve/) | Proxmox node 1 — the main hypervisor | VLAN 10 |
 | [pve-node2](pve-node2/) | Proxmox node 2 — HP laptop | VLAN 10 |
 | [pve-node3](pve-node3/) | Proxmox node 3 — Dell Inspiron 3668 | VLAN 10 |
+| [supercomputer](supercomputer/) | Desktop: Plex media server + ErsatzTV (Windows) | LAN |
 
 ## Network gear
 
@@ -55,7 +56,9 @@ One page per machine in the lab: what it is, how it's built, how it's monitored 
 
 ## Retired
 
-| Machine | What it was | Replaced by |
+| Machine | What it was | What happened |
 |---|---|---|
-| wireguard-01 (LXC 109) | wg-easy VPN | WireGuard built into OPNsense (Nov 2026) |
-| OPNsense VM 111 | Firewall as a Proxmox VM | opnsense-01 on dedicated hardware (Oct 2026) |
+| wireguard-01 (LXC 109) | wg-easy VPN | Replaced by WireGuard built into OPNsense (Nov 2026) |
+| OPNsense VM 111 | Firewall as a Proxmox VM | Replaced by opnsense-01 on dedicated hardware (Oct 2026) |
+| win-server-01 (VM 113) | Windows Server 2019 domain controller for the [AD attack lab](../ad-kerberoasting-lab.md) | Deleted after the lab was documented |
+| kali-02 | Kali Linux attacker VM for the AD lab | Deleted; its VM ID 115 now belongs to homeassistant-01 |

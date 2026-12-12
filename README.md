@@ -51,6 +51,7 @@ The edge is a dedicated **OPNsense firewall on bare metal (HP Z240)**, which seg
 | **Proxmox node 1** | i7-2600K, 32 GB DDR3, SSD + HDD pools, 4 TB external HDD for NFS ([lab-pve](docs/machines/lab-pve/)) |
 | **Proxmox node 2** | Retired HP laptop, i5-5200U, 8 GB ([pve-node2](docs/machines/pve-node2/)) |
 | **Proxmox node 3** | Retired Dell Inspiron 3668, i3-7100, 16 GB, 1 TB ([pve-node3](docs/machines/pve-node3/)) |
+| **Desktop / media server** | Ryzen 7, GTX 1070 Ti, 2× 10 TB: Plex + ErsatzTV for the IoT TVs ([page](docs/machines/supercomputer/)) |
 | **Switch** | TP-Link TL-SG108PE (managed): 802.1Q trunks to the firewall and lab-pve, access ports for the other nodes and the IoT APs ([page](docs/machines/switch-sg108pe/)) |
 | **Wi-Fi, household** | TP-Link Archer AX1300 in AP mode ([page](docs/machines/ax1300/)) |
 | **Wi-Fi, IoT** | Netgear R6250 in AP mode, 5 + 2.4 GHz ([page](docs/machines/netgear-r6250/)) · outdoor-rated MikroTik "SweetSpot" 2.4 GHz AP extending IoT coverage ([page](docs/machines/sweetspot10/)) |
