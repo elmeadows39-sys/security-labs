@@ -11,6 +11,21 @@ One page per machine in the lab: what it is, how it's built, how it's monitored 
 | [pve-node2](pve-node2/) | Proxmox node 2 — HP laptop | VLAN 10 |
 | [pve-node3](pve-node3/) | Proxmox node 3 — Dell Inspiron 3668 | VLAN 10 |
 
+## Network gear
+
+| Machine | Role | Network |
+|---|---|---|
+| [switch-sg108pe](switch-sg108pe/) | Managed switch: trunks to the firewall and lab-pve, access ports for everything else | All VLANs |
+| [ax1300](ax1300/) | Household Wi-Fi access point | LAN |
+| [netgear-r6250](netgear-r6250/) | IoT Wi-Fi access point (end of life, to be replaced) | VLAN 20 |
+| [sweetspot10](sweetspot10/) | Outdoor-rated MikroTik 2.4 GHz access point for IoT coverage | VLAN 20 |
+
+## IoT
+
+| Page | What's on it | Network |
+|---|---|---|
+| [iot-devices](iot-devices/) | Both Roku TVs, the Sensi thermostat and the porch camera, plus the IoT firewall rules | VLAN 20 |
+
 ## Virtual machines
 
 | Machine | VMID / Node | Role | Network |

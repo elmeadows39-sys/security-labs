@@ -51,8 +51,10 @@ The edge is a dedicated **OPNsense firewall on bare metal (HP Z240)**, which seg
 | **Proxmox node 1** | i7-2600K, 32 GB DDR3, SSD + HDD pools, 4 TB external HDD for NFS ([lab-pve](docs/machines/lab-pve/)) |
 | **Proxmox node 2** | Retired HP laptop, i5-5200U, 8 GB ([pve-node2](docs/machines/pve-node2/)) |
 | **Proxmox node 3** | Retired Dell Inspiron 3668, i3-7100, 16 GB, 1 TB ([pve-node3](docs/machines/pve-node3/)) |
-| **Switch** | TP-Link TL-SG108PE (managed): 802.1Q trunks to the firewall and lab-pve, access ports for the other nodes and the IoT AP |
-| **Wi-Fi** | TP-Link Archer AX1300 (household, AP mode) · Netgear R6250 (IoT, AP mode) |
+| **Switch** | TP-Link TL-SG108PE (managed): 802.1Q trunks to the firewall and lab-pve, access ports for the other nodes and the IoT APs ([page](docs/machines/switch-sg108pe/)) |
+| **Wi-Fi, household** | TP-Link Archer AX1300 in AP mode ([page](docs/machines/ax1300/)) |
+| **Wi-Fi, IoT** | Netgear R6250 in AP mode, 5 + 2.4 GHz ([page](docs/machines/netgear-r6250/)) · outdoor-rated MikroTik "SweetSpot" 2.4 GHz AP extending IoT coverage ([page](docs/machines/sweetspot10/)) |
+| **IoT devices** | Two Roku TVs, a Sensi thermostat, a porch camera, all on VLAN 20 ([page](docs/machines/iot-devices/)) |
 | **Rack** | 15U open frame with a dedicated surge-protected strip |
 
 ---
