@@ -69,7 +69,7 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 | **Security** | [wazuh-04](docs/machines/wazuh-04/) SIEM · [cowrie-01](docs/machines/cowrie-01/) SSH honeypot (live) · [dionaea-01](docs/machines/dionaea-01/) malware-capture honeypot |
 | **Network** | [opnsense-01](docs/machines/opnsense-01/) · [pihole-01](docs/machines/pihole-01/) · [pihole-02](docs/machines/pihole-02/) · [unbound-01](docs/machines/unbound-01/) · [caddy-01](docs/machines/caddy-01/) |
 | **Monitoring & backup** | [uptime-kuma-01](docs/machines/uptime-kuma-01/) · [pbs-01](docs/machines/pbs-01/) |
-| **Apps** | [vaultwarden-01](docs/machines/vaultwarden-01/) · [nextcloud-aio-02](docs/machines/nextcloud-aio-02/) · [immich-01](docs/machines/immich-01/) · [actual-01](docs/machines/actual-01/) (Actual, Homepage, Portainer, small apps) · [homeassistant-01](docs/machines/homeassistant-01/) · [mealie-01](docs/machines/mealie-01/) · [obsidian-01](docs/machines/obsidian-01/) · [jellyfin-02](docs/machines/jellyfin-02/) (off) |
+| **Apps** | [vaultwarden-01](docs/machines/vaultwarden-01/) · [nextcloud-aio-02](docs/machines/nextcloud-aio-02/) · [immich-01](docs/machines/immich-01/) · [actual-01](docs/machines/actual-01/) (Actual, Homepage, Portainer, small apps) · [homeassistant-01](docs/machines/homeassistant-01/) · [mealie-01](docs/machines/mealie-01/) · [obsidian-01](docs/machines/obsidian-01/) · [habitica-01](docs/machines/habitica-01/) · [jellyfin-02](docs/machines/jellyfin-02/) (off) |
 
 ---
 
@@ -97,7 +97,7 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 - **Second honeypot:** Dionaea in the DMZ, with custom Wazuh rules (go-live pending).
 - **Honeypot fingerprinting study:** how bots test whether a shell is real ([write-up](docs/machines/cowrie-01/fingerprinting.md)).
 - **Suricata → Wazuh**, and **WireGuard moved into OPNsense** (one less container).
-- **Home Assistant**, **Mealie**, and an **Obsidian sync server** ([write-up](docs/machines/obsidian-01/livesync.md)).
+- **Home Assistant**, **Mealie**, **Habitica**, and an **Obsidian sync server** ([write-up](docs/machines/obsidian-01/livesync.md)).
 - **Thin-pool cleanup:** discard + trim took the SSD pool from 82% to 46%.
 
 ## In progress

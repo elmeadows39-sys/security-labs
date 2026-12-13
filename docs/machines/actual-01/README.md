@@ -38,7 +38,7 @@ Every widget reads through a **dedicated read-only account or token**: a read-on
 
 | Layer | How |
 |---|---|
-| **SIEM** | Wazuh agent; AIDE weekly |
+| **SIEM** | Wazuh agent (syscheck file integrity) |
 | **Uptime** | Kuma monitors for Actual, Homepage, Portainer and each small app |
 | **Backups** | Proxmox Backup Server, in pve-node3's job; data tarball before every Actual upgrade |
 | **Patching** | Unattended security upgrades; Actual and actual-http-api upgraded together; monthly Docker image prune |
@@ -48,7 +48,7 @@ Every widget reads through a **dedicated read-only account or token**: a read-on
 
 | Problem | Cause | Fix |
 |---|---|---|
-| Container starved during the weekly AIDE scan | 768 MB RAM was too little | Raised to 1.5 GB |
+| Container starved during the weekly AIDE scan | 768 MB RAM was too little | Raised to 1.5 GB (AIDE was later removed lab-wide, Dec 2026) |
 | 26 zombie processes | Homepage's health-check `wget`s never reaped | Recreated with `--init` |
 | Bills ping failed once (HTTP 500) | Actual was briefly unavailable | systemd retry |
 | Portainer login "Origin invalid" behind Caddy | Proxy origin not trusted | `--trusted-origins` |

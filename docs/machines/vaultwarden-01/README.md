@@ -20,7 +20,7 @@
 
 | Layer | How |
 |---|---|
-| **SIEM** | Wazuh agent; AIDE weekly |
+| **SIEM** | Wazuh agent (syscheck file integrity) |
 | **Uptime** | Uptime Kuma |
 | **Backups** | Proxmox Backup Server, in lab-pve's job |
 | **Patching** | Unattended security upgrades; Vaultwarden image updated by hand; monthly Docker image prune |

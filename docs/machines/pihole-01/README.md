@@ -29,7 +29,7 @@ The full DNS design, incidents and testing commands are in the **[Pi-hole + Unbo
 
 | Layer | How |
 |---|---|
-| **SIEM** | Wazuh agent; AIDE file-integrity scan weekly |
+| **SIEM** | Wazuh agent (syscheck file integrity) |
 | **Uptime** | Uptime Kuma |
 | **Backups** | Proxmox Backup Server, in lab-pve's job |
 | **Patching** | Unattended security upgrades; Pi-hole updated by hand (`pihole -up`) |
