@@ -53,6 +53,7 @@ One page per machine in the lab: what it is, how it's built, how it's monitored 
 | [actual-01](actual-01/) | 110 · pve-node3 | Actual Budget, Homepage, Portainer, small apps | VLAN 10 |
 | [mealie-01](mealie-01/) | 117 · pve-node3 | Mealie recipe manager | VLAN 10 |
 | [obsidian-01](obsidian-01/) | 118 · pve-node3 | CouchDB sync server for Obsidian | VLAN 10 |
+| [habitica-01](habitica-01/) | 119 · pve-node3 | Habitica habit and chore tracker | VLAN 10 |
 
 ## Retired
 

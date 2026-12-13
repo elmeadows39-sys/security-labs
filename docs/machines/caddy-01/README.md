@@ -36,7 +36,7 @@ dash (Homepage) · vault · pihole · pihole2 · kuma · wazuh · proxmox · pbs
 
 | Layer | How |
 |---|---|
-| **SIEM** | Wazuh agent; AIDE weekly |
+| **SIEM** | Wazuh agent (syscheck file integrity) |
 | **Uptime** | Every site behind it has its own Kuma monitor, so Caddy being down shows up everywhere at once |
 | **Backups** | Proxmox Backup Server, in lab-pve's job |
 | **Patching** | Unattended security upgrades (Caddy itself held; upgraded by hand) |

@@ -26,7 +26,7 @@ OPNsense's own resolver forwards to this server too. [pihole-02](../pihole-02/) 
 
 | Layer | How |
 |---|---|
-| **SIEM** | Wazuh agent; AIDE weekly |
+| **SIEM** | Wazuh agent (syscheck file integrity) |
 | **Uptime** | Uptime Kuma TCP check on 5335 |
 | **Backups** | Proxmox Backup Server, in lab-pve's job |
 | **Patching** | Unattended security upgrades |
