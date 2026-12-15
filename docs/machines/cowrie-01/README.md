@@ -40,7 +40,7 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 | Layer | How |
 |---|---|
 | **SIEM** | Wazuh agent ships Cowrie's JSON log. Custom rules keep logins and commands **recorded but quiet** (level 5) and send **malware delivery to Discord** (downloads 100005 and uploads 100007, level 12). |
-| **Known-sample list** | A Wazuh CDB list of hashes already reviewed (66 so far). Repeats of a known sample drop to level 5, so Discord only hears about **new** files. |
+| **Known-sample list** | A Wazuh CDB list of hashes already reviewed (76 so far). Repeats of a known sample drop to level 5, so Discord only hears about **new** files. |
 | **Sample review** | `vt-review.py` on the Wazuh server collects new hashes from the alerts, looks them up on VirusTotal by **hash only** (nothing is uploaded), and prints lines ready to paste into the known list. Files never leave the DMZ. |
 | **Uptime** | Uptime Kuma TCP check on 2222, from the one allowed monitoring IP. |
 | **Backups** | Proxmox Backup Server, in lab-pve's job. |

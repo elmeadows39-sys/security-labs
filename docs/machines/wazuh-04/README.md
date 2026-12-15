@@ -8,7 +8,7 @@
 | **Resources** | 4 vCPU · 8 GB RAM · 100 GB disk (ssd-thin, discard on) |
 | **Network** | Trusted — VLAN 10, `192.168.10.80` · `https://wazuh.meadows-lab.com` |
 | **Software** | Wazuh **4.14.11** all-in-one: manager, indexer (OpenSearch), dashboard, Filebeat |
-| **Status** | Running · 18 agents (Jellyfin's is offline while that VM is off) |
+| **Status** | Running · 19 agents (Jellyfin's is offline while that VM is off) |
 
 ## Why it exists
 
