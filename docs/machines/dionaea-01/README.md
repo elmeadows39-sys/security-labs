@@ -8,7 +8,7 @@
 | **Resources** | 2 vCPU · 2 GB RAM · 16 GB disk (local-lvm) |
 | **Network** | DMZ — VLAN 30, static `192.168.30.11/24` |
 | **Software** | Dionaea (`dinotools/dionaea:nightly`) in Docker |
-| **Status** | Built and monitored — **not yet exposed to the internet** |
+| **Status** | **Live since Dec 13, 2026** — WAN TCP 21, 23, 80, 445, 1433, 3306 forwarded |
 
 ## Why it exists
 
@@ -47,6 +47,8 @@ docker run -d --name dionaea --restart unless-stopped --network host \
 | Layer | How |
 |---|---|
 | **SIEM** | Wazuh agent reads `/opt/dionaea/lib/dionaea.json`. Custom manager rules in `dionaea_rules.xml`: **100100** (base match on the log location) and **100101** (level 3, one alert per accepted connection; Uptime Kuma's health checks are filtered out). First alert fired Dec 11, 2026. |
+| **Malware captures** | Wazuh file-integrity monitoring in **realtime** on `/opt/dionaea/lib/binaries` (temporary `.tmp` files ignored). Each new file is looked up on VirusTotal by hash; a detection raises rule **87105 (level 12) → Discord**. Dionaea's JSON log has no download record for SMB captures, so the file system is the reliable signal. |
+| **Disk** | The agent runs `df -P /` every 6 minutes; manager rule **100111** (level 10, at most once an hour) alerts at 90% or more. |
 | **Uptime** | Uptime Kuma TCP check on port 445. A narrow OPNsense rule lets **only** Kuma's IP reach the DMZ on that port, placed above the "Block Trusted → DMZ" rule. |
 | **Backups** | Nightly to Proxmox Backup Server, in lab-pve's job. |
 | **Patching** | Debian unattended-upgrades (security). The Dionaea image is a nightly tag, so container updates are done by hand and never auto-pulled. |
@@ -60,14 +62,32 @@ docker run -d --name dionaea --restart unless-stopped --network host \
 | Dionaea: "attempt to write a readonly database" | Bind-mount folders were root-owned; the container runs as uid 1000 | `chown -R 1000:1000 /opt/dionaea` |
 | JSON log never appeared | `file://var/lib/...` was parsed as a host called "var" | Use three slashes: `file:///opt/dionaea/var/lib/dionaea/dionaea.json` |
 | Long `qm guest exec` commands cut off | The default 30-second timeout | `--timeout N`, or poll with `qm guest exec-status` |
+| No Wazuh event for SMB captures | Dionaea only writes connection records to JSON | Realtime FIM on the binaries folder + VirusTotal |
+| Three Discord alerts per capture | The `smb-XXXX.tmp` file was added, changed, then renamed | `<ignore type="sregex">.tmp$</ignore>` in the agent's syscheck |
+| `dionaea.log` grew ~450 MB a day once exposed | `default.levels=all` | `warning,error` in `dionaea.cfg` |
 
-## Going live (planned)
+## Going live (Dec 13, 2026)
 
-Exposure will be a **destination NAT on the OPNsense WAN** to `192.168.30.11`, for TCP **21, 23, 80, 445, 1433, 3306**, the same way Cowrie's port 22 is forwarded. Two kill switches are available: untick the NAT rule and apply, or stop VM 116.
+**Guardrails first.** Before any port was opened:
+- **logrotate** for `dionaea.log`, `dionaea-errors.log` and `dionaea.json` (daily, 7 kept, 200 MB cap, compressed, `copytruncate`).
+- A **daily cleanup** cron that deletes bistreams and captured binaries older than 14 days.
+- The **SQLite logger turned off** (it grows without limit, and the JSON log already feeds Wazuh).
+- The **disk alert** (rule 100111) and the **capture alert** (realtime FIM + VirusTotal).
+
+**Exposure.** One OPNsense port alias, `Dionaea_ports` (21, 23, 80, 445, 1433, 3306), and one Destination NAT rule: WAN, TCP, destination *WAN address* port `Dionaea_ports` → `192.168.30.11` port `Dionaea_ports`, logged, with an associated pass rule. Using the alias on both sides maps each port 1:1. **Kill switch:** untick the rule and apply, or stop VM 116.
+
+**First results.**
+- First connections within a minute (MySQL 3306 and SMB 445).
+- **First capture 14 minutes after go-live:** a WannaCry DLL (5,267,459 bytes, 65 of 70 engines on VirusTotal, spread through the EternalBlue SMB exploit, CVE-2017-0144).
+- About a dozen more copies over the next day, all the same size with different hashes: the worm re-packs itself per victim.
+- Telnet (23) gets the most connections (Mirai-style botnets), but every capture so far arrived over SMB.
+- Disk use stayed under 20%.
+
+**Seen from outside.** An nmap scan from a phone hotspot showed only the expected ports open. It also **named ports 445 and 1433 "Dionaea honeypot"**: the stock service banners are well-known fingerprints. Worms like WannaCry don't check, but a human attacker would. Disguising those banners is a possible next step.
 
 Still to do:
-- A high-severity Wazuh rule (Discord alert) for malware downloads, written once real traffic shows the field names.
-- A write-up of the first week of captures.
+- A write-up of the first weeks of captures.
+- Possibly change the fingerprinted banners.
 
 ## Related
 

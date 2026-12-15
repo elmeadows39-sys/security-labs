@@ -77,6 +77,14 @@ All 26 `svr04` hits came from **one session that started 11 minutes before the r
 
 **Gotcha:** the container clock is **UTC**, so `find -newermt "2026-12-06 20:56"` meant 20:56 UTC, not 20:56 Eastern. That pulled in the older session. Pass a timezone, or check the session's `cowrie.session.connect` timestamp in `cowrie.json`, before trusting a time filter.
 
+## Update (Dec 13–14): the `!` gap, fixed upstream
+
+Later in December a bot family began running shell pipelines that start with `!` (pipeline negation). Cowrie answered `!: command not found`, the bots gave up, and **downloads dropped to nearly zero for three days** (thousands of failed probes an hour at the peak).
+
+I reported it as [cowrie/cowrie#40870](https://github.com/cowrie/cowrie/issues/40870). The maintainer closed it the same day: it was already fixed in pull request #40844, which shipped in **Cowrie 3.1.12**. After the upgrade, downloads went from 0–4 a day to **29** the same day, mostly coin miners plus a dropper that installs itself with an `@reboot` crontab.
+
+**Lesson:** a sudden drop in downloads can mean the honeypot failed a test, not that attackers went quiet. Watching the "command not found" errors is a cheap early warning.
+
 ## Lessons
 
 1. **Bots verify before they deploy.** Arithmetic, `/proc`, quoting and canary strings are all cheap tests that catch a lazy emulator.

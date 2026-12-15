@@ -48,6 +48,9 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 | 100060 | Silence a rootcheck false positive on OPNsense's FAT `/boot/efi` | 0 |
 | 100070 | Suricata MALWARE / COINMINER / CNC / TROJAN / ATTACK_RESPONSE from the firewall | **10** |
 | 100100 / 100101 | Dionaea base match / accepted connection (Kuma's checks filtered out) | 0 / 3 |
+| 100110 | FIM: critical file changed under `/etc` (passwd, shadow, group, gshadow, sudoers, sshd_config, crontab, cron.d) | **10** |
+| 100111 | Root file system at 90% or more (from an agent's `df -P /` check; once an hour at most) | **10** |
+| 87105 (stock) | VirusTotal: a file seen by FIM is flagged (used for Dionaea captures) | **12** |
 | 100030 | VirusTotal false-positive suppression | 0 |
 | 100010 / 100020 | RDP brute force / Kerberoasting ([AD lab](../../ad-kerberoasting-lab.md), retired) | 12 |
 
@@ -63,6 +66,7 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 | Nov | Suricata → Wazuh working; known-sample CDB list; `vt-review.py` |
 | Nov–Dec | 4.14.8 → 4.14.10 → **4.14.11** (server, then every agent) |
 | Dec 11 | Dionaea rules; first Dionaea alert |
+| Dec 13 | FIM simulation (add / change / delete all alert without AIDE); rule 100110; disk rule 100111; Dionaea capture alerts via realtime FIM + VirusTotal |
 | Dec 12 | Disk discard enabled and trimmed: its slice of the SSD pool dropped from 95% to 33% |
 
 ## Monitoring & protection

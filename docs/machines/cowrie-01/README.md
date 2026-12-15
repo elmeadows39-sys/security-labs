@@ -7,7 +7,7 @@
 | **OS** | Debian 12 |
 | **Resources** | 1 vCPU · 512 MB RAM · 8 GB disk |
 | **Network** | DMZ — VLAN 30, `192.168.30.10/24` |
-| **Software** | Cowrie **3.1.11** (git install, Python venv, systemd service) |
+| **Software** | Cowrie **3.1.12** (git install, Python venv, systemd service) |
 | **Status** | **Live** — WAN TCP 22 forwarded here since Oct 29, 2026 |
 
 ## Why it exists
@@ -31,8 +31,9 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 | Oct 23 | DMZ isolated from the LAN and Trusted networks |
 | Oct 29 | **Exposed to the internet**: scanners in one minute, a cryptominer in 24 hours ([write-up](goes-live.md)) |
 | Oct 30 | Fresh install on Cowrie 3.x |
-| Nov–Dec | Kept current with each release (3.1.5 → 3.1.11), using a snapshot → upgrade → traffic check → delete-snapshot routine |
+| Nov–Dec | Kept current with each release (3.1.5 → 3.1.12), using a snapshot → upgrade → traffic check → delete-snapshot routine |
 | Dec 6 | Identity changed `svr04` → `web01`; fingerprinting study |
+| Dec 13–14 | Reported the `!` gap upstream ([cowrie/cowrie#40870](https://github.com/cowrie/cowrie/issues/40870)); fixed in 3.1.12, deployed Dec 14. Downloads jumped from 0–4 a day to 29 the same day |
 
 ## Monitoring & protection
 
