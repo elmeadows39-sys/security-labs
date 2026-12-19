@@ -135,11 +135,11 @@ It runs from `/etc/cron.d/dionaea-watchdog` every 5 minutes. In normal operation
 **Lessons.**
 - "Process running" is not the same as "service working": check the accept queue, not just the PID.
 - Quiet logging saves disk but removes the evidence. If the hang repeats, turn SMB logging up for a while to catch it.
-- A one-miss monitor pages on blips; the Kuma check is being moved to 2 retries.
+- The Kuma check already retries twice, so this alert was a real outage, not a blip.
 
 Still to do:
 - Possibly change the fingerprinted banners.
-- Kuma retries for this monitor; review the watchdog's restarts after a few weeks.
+- Review the watchdog's restarts after a few weeks.
 
 ## Related
 
