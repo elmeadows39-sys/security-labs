@@ -10,6 +10,8 @@
 | **Software** | Dionaea (`dinotools/dionaea:nightly`) in Docker |
 | **Status** | **Live since Dec 13, 2026** — WAN TCP 21, 23, 80, 445, 1433, 3306 forwarded |
 
+**Write-up:** [Dionaea's First Week on the Internet](first-week.md)
+
 ## Why it exists
 
 Cowrie catches attackers who log in over SSH. Dionaea covers a different part of the internet's noise: automated worms and scanners that go after **SMB, FTP, Telnet, HTTP, MSSQL and MySQL**, and that often try to drop a malware sample. With it running next to Cowrie, the lab sees both the "log in and type commands" attacks and the "exploit the service and push a binary" attacks, and both feed the same SIEM.
@@ -133,12 +135,11 @@ It runs from `/etc/cron.d/dionaea-watchdog` every 5 minutes. In normal operation
 **Lessons.**
 - "Process running" is not the same as "service working": check the accept queue, not just the PID.
 - Quiet logging saves disk but removes the evidence. If the hang repeats, turn SMB logging up for a while to catch it.
-- A one-miss monitor pages on blips; the Kuma check is being moved to 2 retries.
+- The Kuma check already retries twice, so this alert was a real outage, not a blip.
 
 Still to do:
-- A write-up of the first weeks of captures.
 - Possibly change the fingerprinted banners.
-- Kuma retries for this monitor; review the watchdog's restarts after a few weeks.
+- Review the watchdog's restarts after a few weeks.
 
 ## Related
 

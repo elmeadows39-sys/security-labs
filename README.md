@@ -106,7 +106,6 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 
 ## In progress
 
-- A write-up of Dionaea's first weeks of captures.
 - A second SSD for lab-pve.
 - Obsidian clients (laptop + phone).
 - An updated network diagram.
@@ -133,6 +132,7 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 **Security**
 - [Cowrie Honeypot Goes Live: First 24 Hours on the Internet](docs/machines/cowrie-01/goes-live.md)
 - [Cowrie vs. the Bots: Honeypot Fingerprinting in the Wild](docs/machines/cowrie-01/fingerprinting.md)
+- [Dionaea's First Week on the Internet](docs/machines/dionaea-01/first-week.md)
 - [Active Directory Attack Lab: Brute Force & Kerberoasting](docs/ad-kerberoasting-lab.md)
 - [VirusTotal + File Integrity Monitoring](docs/virustotal-fim-integration.md)
 
