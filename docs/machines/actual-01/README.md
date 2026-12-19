@@ -15,9 +15,10 @@
 |---|---|---|---|
 | **Actual Budget** | 5006 | actual | Personal finance and bill tracking |
 | **actual-http-api** | 5007 | — | Small API in front of Actual, used by the bills ping |
-| **Homepage** | 3000 | dash | Lab dashboard, in tabs: Lab / Home / Health / Calendar |
-| **Portainer CE** | 9443 | portainer | Docker UI for this host plus agents on Vaultwarden, Immich, Nextcloud, Mealie and Obsidian ([setup](portainer-setup.md)) |
+| **Homepage** | 3000 | dash | Lab dashboard, in five tabs: Lab / Security / Health / Calendar / Home |
+| **Portainer CE** | 9443 | portainer | Docker UI for this host plus agents on Vaultwarden, Immich, Nextcloud, Mealie, Obsidian and Habitica ([setup](portainer-setup.md)) |
 | **Bills ping** | — | — | Python + systemd timer. At 7 AM it pushes bills due today, tomorrow or **overdue** to my phone (Pushover) |
+| **Bills calendar feed** | 5008 | — | Hourly script that turns Actual's scheduled bills, paydays and rents into an iCal feed for the dashboard calendar |
 | **Weight + exercise** | 5010 | weight | Self-written tracker (Python stdlib + SQLite) |
 | **Steps** | 5011 | steps | Daily steps pushed from Apple Health by an iPhone Shortcut |
 | **Calories** | 5012 | calories | Calories card for the dashboard |
@@ -26,6 +27,16 @@
 ## Homepage dashboard
 
 Every widget reads through a **dedicated read-only account or token**: a read-only Wazuh user, a Proxmox API token, a Pi-hole app password, a Home Assistant long-lived token, and Kuma's public status page. The dashboard never holds an admin credential.
+
+| Tab | What's on it |
+|---|---|
+| **Lab** | Cluster (Kuma, Proxmox nodes), Network (both Pi-holes, OPNsense), Storage (backups, thin-pool usage) |
+| **Security** | **Honeypot history**: a full-width table of Cowrie and Dionaea activity per day (logins, commands, downloads, connections, captures, disk), built hourly on [wazuh-04](../wazuh-04/) from Wazuh alerts · Wazuh serious-alert count and latest alert · Cyber news headlines |
+| **Health** | Weight, exercise, steps, calories |
+| **Calendar** | One month grid with two feeds: Personal (Nextcloud) and Money (the bills calendar feed above) |
+| **Home** | Thermostat card (Home Assistant) |
+
+Each tab has its own color, set in Homepage's `custom.css`, and the page tints to match the active tab.
 
 ## Design decisions
 

@@ -4,7 +4,7 @@
 |---|---|
 | **Role** | The edge of the network: routing, firewall, DHCP, VPN, IDS and port forwards for every network in the house |
 | **Type** | Physical: HP Z240 SFF, Intel I340 4-port NIC (igb), 500 GB HDD (ZFS) |
-| **OS** | OPNsense **26.7.10** (FreeBSD 15) |
+| **OS** | OPNsense **26.7.11** (FreeBSD 15) |
 | **Interfaces** | WAN `igb0` (ISP fiber, DHCP) · LAN `igb1` trunk: household `192.168.1.1` untagged + VLAN 10 `.10.1`, VLAN 20 `.20.1`, VLAN 30 `.30.1` tagged · WireGuard `wg0` |
 | **Status** | Edge router since Oct 10, 2026 |
 
@@ -16,8 +16,8 @@
 | **DHCP** | Kea on every network. Household and IoT clients get both Pi-holes as DNS |
 | **Remote access** | **WireGuard built in** (since Nov 1; replaced a separate wg-easy container). One WAN port; phone and laptop peers |
 | **Dynamic DNS** | `os-ddclient` keeps a DNS-only Cloudflare record on the current WAN IP, using a token scoped to one zone |
-| **IDS** | **Suricata on WAN**, detect-only, 8 Emerging Threats rulesets, updated daily. Alerts ship to Wazuh, and malware, coin-miner, C2, trojan and attack-response signatures go to Discord |
-| **Honeypot exposure** | Destination NAT: WAN TCP 22 → Cowrie (logged). Dionaea's ports are staged and not yet forwarded |
+| **IDS** | **Suricata on WAN and IoT**, detect-only, 8 Emerging Threats rulesets, updated daily. Alerts ship to Wazuh, and malware, coin-miner, C2, trojan and attack-response signatures go to Discord |
+| **Honeypot exposure** | Destination NAT: WAN TCP 22 → Cowrie; TCP 21, 23, 80, 445, 1433, 3306 → Dionaea (port alias `Dionaea_ports`). Both logged |
 | **Discovery** | mDNS repeater between Trusted and IoT (casting to the TVs) |
 | **Config backups** | Uploaded to Nextcloud on every change (last 5 kept), plus dated save points and ZFS boot-environment snapshots before upgrades |
 | **Outage evidence** | Gateway monitoring records WAN latency and loss continuously |
@@ -56,6 +56,8 @@
 | Oct 29 | Cowrie forwarded to the internet |
 | Nov 1–7 | WireGuard moved in; Suricata on WAN; rules migrated; Suricata → Wazuh |
 | Dec 11 | Rule for Kuma → Dionaea |
+| Dec 13 | 26.7.11 (Wazuh agent 4.14.11); Dionaea forwarded to the internet |
+| Dec 14 | Suricata added on the IoT VLAN; outside port scan confirmed only the honeypot ports are open |
 
 ## Problems hit (and fixes)
 
