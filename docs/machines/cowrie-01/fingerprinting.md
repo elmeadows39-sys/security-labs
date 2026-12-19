@@ -13,7 +13,7 @@ The idea came from a SANS Internet Storm Center diary (Dec 3, 2026) about shell 
 - **Cowrie 3.1.10** (now 3.1.12) in an unprivileged LXC (`cowrie-01`) on Proxmox, isolated in a **DMZ VLAN**: the DMZ can't reach the rest of the lab, and the lab can't reach it.
 - OPNsense forwards **WAN :22 → Cowrie :2222**. My real SSH is not exposed.
 - Cowrie's JSON log feeds **Wazuh**. Custom rules alert on file uploads and downloads, and a known-hash CDB list keeps repeat samples quiet.
-- New samples are reviewed by a script that queries VirusTotal (`vt-review.py`).
+- New samples are reviewed by a script that queries VirusTotal (`vt-review.py`, automated as `vt-auto` since Dec 16).
 
 ## What the bots probe
 
@@ -76,6 +76,14 @@ I searched the session recordings (`var/lib/cowrie/tty/`) for both prompts:
 All 26 `svr04` hits came from **one session that started 11 minutes before the restart**.
 
 **Gotcha:** the container clock is **UTC**, so `find -newermt "2026-12-06 20:56"` meant 20:56 UTC, not 20:56 Eastern. That pulled in the older session. Pass a timezone, or check the session's `cowrie.session.connect` timestamp in `cowrie.json`, before trusting a time filter.
+
+## Update (Dec 13–14): the `!` gap, fixed upstream
+
+Later in December a bot family began running shell pipelines that start with `!` (pipeline negation). Cowrie answered `!: command not found`, the bots gave up, and **downloads dropped to nearly zero for three days** (thousands of failed probes an hour at the peak).
+
+I reported it as [cowrie/cowrie#40870](https://github.com/cowrie/cowrie/issues/40870). The maintainer closed it the same day: it was already fixed in pull request #40844, which shipped in **Cowrie 3.1.12**. After the upgrade, downloads went from 0–4 a day to **29** the same day, mostly coin miners plus a dropper that installs itself with an `@reboot` crontab. A check on Dec 18 found no `!` errors in any kept log.
+
+**Lesson:** a sudden drop in downloads can mean the honeypot failed a test, not that attackers went quiet. Watching the "command not found" errors is a cheap early warning.
 
 ## Lessons
 

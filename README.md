@@ -38,7 +38,7 @@ The edge is a dedicated **OPNsense firewall on bare metal (HP Z240)**, which seg
 - **WAN inbound:** only WireGuard and the honeypot port forward. Private and bogon networks are blocked.
 - **DMZ:** can reach the internet and nothing private. LAN and Trusted are blocked *from* the DMZ, with two single-host rules so Uptime Kuma can health-check each honeypot.
 - **IoT:** DNS to the Pi-holes only, internet, and an alias rule for the TVs → Plex.
-- **Suricata IDS** on the WAN (detect-only, Emerging Threats rules), feeding Wazuh.
+- **Suricata IDS** on the WAN and the IoT VLAN (detect-only, Emerging Threats rules), feeding Wazuh.
 - Config uploaded to Nextcloud on every change; ZFS boot-environment snapshot before upgrades.
 
 ---
@@ -66,7 +66,7 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 
 | Area | Machines |
 |---|---|
-| **Security** | [wazuh-04](docs/machines/wazuh-04/) SIEM · [cowrie-01](docs/machines/cowrie-01/) SSH honeypot (live) · [dionaea-01](docs/machines/dionaea-01/) malware-capture honeypot |
+| **Security** | [wazuh-04](docs/machines/wazuh-04/) SIEM · [cowrie-01](docs/machines/cowrie-01/) SSH honeypot (live) · [dionaea-01](docs/machines/dionaea-01/) malware-capture honeypot (live) |
 | **Network** | [opnsense-01](docs/machines/opnsense-01/) · [pihole-01](docs/machines/pihole-01/) · [pihole-02](docs/machines/pihole-02/) · [unbound-01](docs/machines/unbound-01/) · [caddy-01](docs/machines/caddy-01/) |
 | **Monitoring & backup** | [uptime-kuma-01](docs/machines/uptime-kuma-01/) · [pbs-01](docs/machines/pbs-01/) |
 | **Apps** | [vaultwarden-01](docs/machines/vaultwarden-01/) · [nextcloud-aio-02](docs/machines/nextcloud-aio-02/) · [immich-01](docs/machines/immich-01/) · [actual-01](docs/machines/actual-01/) (Actual, Homepage, Portainer, small apps) · [homeassistant-01](docs/machines/homeassistant-01/) · [mealie-01](docs/machines/mealie-01/) · [obsidian-01](docs/machines/obsidian-01/) · [habitica-01](docs/machines/habitica-01/) · [jellyfin-02](docs/machines/jellyfin-02/) (off) |
@@ -77,7 +77,8 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 
 - **Wazuh 4.14.11**, with **20 agents**: all three nodes, the firewall, every Linux guest and both honeypots. Packages are version-held, so upgrades go manager first, then agents.
 - **Custom rules:** honeypot logins and commands are recorded quietly; **malware delivery** (download or upload), **Suricata malware/C2/coin-miner** signatures and **`/etc/hosts` tampering** go to Discord. A CDB list of already-reviewed malware hashes keeps repeats quiet. [Full rule table →](docs/machines/wazuh-04/#custom-rules)
-- **Malware review by hash only:** a script looks new honeypot samples up on VirusTotal without uploading anything; files never leave the DMZ.
+- **Malware review by hash only:** `vt-auto` looks new honeypot samples up on VirusTotal every 6 hours without uploading anything and adds them to the known list; files never leave the DMZ.
+- **Honeypot history:** a dashboard table of Cowrie and Dionaea activity per day, rebuilt hourly from Wazuh alerts.
 - **Uptime Kuma** (~28 monitors) runs on a different node from the main host, and a **Healthchecks.io heartbeat** catches whole-house outages.
 - **Daily reboot check:** one push notification when any VM, container or node needs a reboot.
 
@@ -94,15 +95,18 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 - **3-node Proxmox cluster**, with workloads spread so the monitor and the backups don't live on the host they protect.
 - **Proxmox Backup Server** with a least-privilege token ([write-up](docs/machines/pbs-01/backup-server.md)).
 - **Redundant DNS:** a second Pi-hole with its own Unbound on a different node.
-- **Second honeypot:** Dionaea in the DMZ, with custom Wazuh rules (go-live pending).
-- **Honeypot fingerprinting study:** how bots test whether a shell is real ([write-up](docs/machines/cowrie-01/fingerprinting.md)).
+- **Second honeypot live (Dec 13):** Dionaea in the DMZ caught its first WannaCry sample 14 minutes after go-live. Every new capture is checked on VirusTotal and alerted to Discord ([page](docs/machines/dionaea-01/)).
+- **Honeypot fingerprinting study:** how bots test whether a shell is real ([write-up](docs/machines/cowrie-01/fingerprinting.md)). A gap it found was reported upstream as [cowrie/cowrie#40870](https://github.com/cowrie/cowrie/issues/40870) and fixed in Cowrie 3.1.12.
+- **Critical-file alerts:** changes to `/etc/passwd`, `shadow`, `sudoers`, `sshd_config` and cron on any agent go to Discord.
+- **Backup failure alerts:** Proxmox VE and PBS post warnings and errors to Discord.
+- **Self-healing honeypot:** a watchdog restarts Dionaea when its SMB listener hangs ([incident](docs/machines/dionaea-01/#incident-smb-listener-hang-dec-17-2026)).
 - **Suricata → Wazuh**, and **WireGuard moved into OPNsense** (one less container).
 - **Home Assistant**, **Mealie**, **Habitica**, and an **Obsidian sync server** ([write-up](docs/machines/obsidian-01/livesync.md)).
 - **Thin-pool cleanup:** discard + trim took the SSD pool from 82% to 46%.
 
 ## In progress
 
-- Dionaea go-live (WAN port forwards) and a high-severity rule for its malware downloads.
+- A write-up of Dionaea's first weeks of captures.
 - A second SSD for lab-pve.
 - Obsidian clients (laptop + phone).
 - An updated network diagram.
