@@ -75,7 +75,7 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 
 ## Security monitoring
 
-- **Wazuh 4.14.11**, with **18 agents**: all three nodes, the firewall, every Linux guest and both honeypots. Packages are version-held, so upgrades go manager first, then agents.
+- **Wazuh 4.14.11**, with **20 agents**: all three nodes, the firewall, every Linux guest and both honeypots. Packages are version-held, so upgrades go manager first, then agents.
 - **Custom rules:** honeypot logins and commands are recorded quietly; **malware delivery** (download or upload), **Suricata malware/C2/coin-miner** signatures and **`/etc/hosts` tampering** go to Discord. A CDB list of already-reviewed malware hashes keeps repeats quiet. [Full rule table →](docs/machines/wazuh-04/#custom-rules)
 - **Malware review by hash only:** a script looks new honeypot samples up on VirusTotal without uploading anything; files never leave the DMZ.
 - **Uptime Kuma** (~28 monitors) runs on a different node from the main host, and a **Healthchecks.io heartbeat** catches whole-house outages.

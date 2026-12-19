@@ -10,7 +10,7 @@ The idea came from a SANS Internet Storm Center diary (Dec 3, 2026) about shell 
 
 ## Setup
 
-- **Cowrie 3.1.10** in an unprivileged LXC (`cowrie-01`) on Proxmox, isolated in a **DMZ VLAN**: the DMZ can't reach the rest of the lab, and the lab can't reach it.
+- **Cowrie 3.1.10** (now 3.1.12) in an unprivileged LXC (`cowrie-01`) on Proxmox, isolated in a **DMZ VLAN**: the DMZ can't reach the rest of the lab, and the lab can't reach it.
 - OPNsense forwards **WAN :22 → Cowrie :2222**. My real SSH is not exposed.
 - Cowrie's JSON log feeds **Wazuh**. Custom rules alert on file uploads and downloads, and a known-hash CDB list keeps repeat samples quiet.
 - New samples are reviewed by a script that queries VirusTotal (`vt-review.py`).

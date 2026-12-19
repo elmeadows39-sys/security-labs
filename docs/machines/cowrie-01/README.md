@@ -7,7 +7,7 @@
 | **OS** | Debian 12 |
 | **Resources** | 1 vCPU · 512 MB RAM · 8 GB disk |
 | **Network** | DMZ — VLAN 30, `192.168.30.10/24` |
-| **Software** | Cowrie **3.1.11** (git install, Python venv, systemd service) |
+| **Software** | Cowrie **3.1.12** (git install, Python venv, systemd service) |
 | **Status** | **Live** — WAN TCP 22 forwarded here since Oct 29, 2026 |
 
 ## Why it exists
@@ -31,16 +31,19 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 | Oct 23 | DMZ isolated from the LAN and Trusted networks |
 | Oct 29 | **Exposed to the internet**: scanners in one minute, a cryptominer in 24 hours ([write-up](goes-live.md)) |
 | Oct 30 | Fresh install on Cowrie 3.x |
-| Nov–Dec | Kept current with each release (3.1.5 → 3.1.11), using a snapshot → upgrade → traffic check → delete-snapshot routine |
+| Nov–Dec | Kept current with each release (3.1.5 → 3.1.12), using a snapshot → upgrade → traffic check → delete-snapshot routine |
 | Dec 6 | Identity changed `svr04` → `web01`; fingerprinting study |
+| Dec 10–13 | Probe counter found a real fingerprint: one bot family's capability test ran `if ! …`, and Cowrie answered `sh: line 1: !: command not found`, so 77% of probing sessions left. Reported upstream ([cowrie/cowrie#40870](https://github.com/cowrie/cowrie/issues/40870)), fixed in the next release |
+| Dec 14 | **3.1.12 deployed**: downloads went from 0–4 a day to 29 the same day. No `!` errors since |
+| Dec 16 | Sample review automated (`vt-auto`) |
 
 ## Monitoring & protection
 
 | Layer | How |
 |---|---|
 | **SIEM** | Wazuh agent ships Cowrie's JSON log. Custom rules keep logins and commands **recorded but quiet** (level 5) and send **malware delivery to Discord** (downloads 100005 and uploads 100007, level 12). |
-| **Known-sample list** | A Wazuh CDB list of hashes already reviewed (66 so far). Repeats of a known sample drop to level 5, so Discord only hears about **new** files. |
-| **Sample review** | `vt-review.py` on the Wazuh server collects new hashes from the alerts, looks them up on VirusTotal by **hash only** (nothing is uploaded), and prints lines ready to paste into the known list. Files never leave the DMZ. |
+| **Known-sample list** | A Wazuh CDB list of hashes already reviewed (86 so far, Dec 2026). Repeats of a known sample drop to level 5, so Discord only hears about **new** files. |
+| **Sample review** | `vt-auto` on the Wazuh server runs every 6 hours: it collects new hashes from the alerts, looks them up on VirusTotal by **hash only** (nothing is uploaded), adds them to the known list with a label and posts a summary to Discord. Files VirusTotal doesn't know are labelled for a manual look. Files never leave the DMZ. |
 | **Uptime** | Uptime Kuma TCP check on 2222, from the one allowed monitoring IP. |
 | **Backups** | Proxmox Backup Server, in lab-pve's job. |
 | **Patching** | Debian unattended security upgrades; Cowrie upgraded by hand from release tags. |
@@ -51,7 +54,17 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 - **Scouts** that read the banner and leave, from professional scanners and compromised home devices.
 - **Password spraying** against `root` and `ubuntu`, with keyboard walks, `Admin@123` variants and vendor defaults.
 - **Shell fingerprinting** before any payload: arithmetic (`$((19+23))`), `/proc/self/stat` reads and canary strings. Cowrie passes the common checks.
-- **Malware:** XMRig cryptominers, trojans, and a family (`kp2s_deface`) that always arrives truncated when it's streamed over SSH stdin.
+- **Malware:** XMRig cryptominers, trojans, droppers that install a miner and persist through cron, and a family (`kp2s_deface`) that always arrives truncated when it's streamed over SSH stdin.
+
+**Samples VirusTotal didn't know (Dec 2026).** Looked at by hand inside the DMZ (`file`, `strings`, never run):
+
+| What | How many | Label |
+|---|---|---|
+| One **proxy bot**, built for both ARM64 and x86-64 (same strings, including `proxy` and IP-range text) | 2 | `proxy-bot-arm64`, `proxy-bot-x64` |
+| Statically linked, stripped Linux programs with no readable strings (2 x86-64, 3 ARM64) | 5 | `elf-stripped-x64`, `elf-stripped-arm64`, … |
+| Two partial copies of the same >5 MB x86-64 program (the header points past the end of the file) | 2 | `truncated-elf-x64`, `truncated-elf-x64-2` |
+
+Truncated and freshly rebuilt files are why so many samples have no VirusTotal record: those exact bytes exist nowhere else.
 
 ## Problems hit (and fixes)
 
@@ -65,7 +78,7 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 
 ## Still open
 
-- A "probe and leave" counter: sessions that fingerprint the shell and disconnect without sending a file, as an early warning that bots can spot the honeypot.
+- Keep the "probe and leave" counter running as an early warning that bots can spot the honeypot (it found the `!` fingerprint above).
 - More disguise, one change at a time: fake users and filesystem (`honeyfs`), `/proc` contents. The SSH banner already matches Debian 12.
 - A log retention policy.
 
