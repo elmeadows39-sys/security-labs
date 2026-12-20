@@ -20,7 +20,7 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 - **DMZ in both directions.** OPNsense blocks the DMZ from every private network, and blocks the house LAN and the Trusted VLAN from the DMZ. One narrow rule lets Uptime Kuma health-check port 2222.
 - **One port forward.** WAN TCP 22 goes to `192.168.30.10:2222` and is logged. The firewall's own SSH server is disabled, so nothing real listens on 22.
 - **Public DNS resolvers** (9.9.9.9 / 1.1.1.1). The DMZ never touches the internal Pi-holes.
-- **No stock identity.** The default hostname `svr04` is a well-known Cowrie giveaway. It's now `web01`, with a current Debian 12 kernel string ([write-up](fingerprinting.md)).
+- **No stock identity.** The default hostname `svr04` is a well-known Cowrie giveaway. It's now `web01`, with a current Debian 12 kernel string ([write-up](fingerprinting.md)). The fake filesystem was also changed (Dec 20): the stock user `phil` is now `dmorgan`, `/etc/passwd`, `group` and `shadow` look like a stock Debian 12 install, `/etc/hostname` matches, and root and the user have believable shell histories.
 - **Pinned to `lab-pve`.** Only lab-pve's switch port carries VLAN 30.
 
 ## History
@@ -36,6 +36,7 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 | Dec 10–13 | Probe counter found a real fingerprint: one bot family's capability test ran `if ! …`, and Cowrie answered `sh: line 1: !: command not found`, so 77% of probing sessions left. Reported upstream ([cowrie/cowrie#40870](https://github.com/cowrie/cowrie/issues/40870)), fixed in the next release |
 | Dec 14 | **3.1.12 deployed**: downloads went from 0–4 a day to 29 the same day. No `!` errors since |
 | Dec 16 | Sample review automated (`vt-auto`) |
+| Dec 20 | Custom filesystem (`fs-web01.pickle`, built with Cowrie's `fsctl`): `phil` → `dmorgan`, Debian 12 account files, matching hostname, shell histories. First 6 sessions: `web01` in 5, `phil`/`svr04` in none |
 
 ## Monitoring & protection
 
@@ -79,7 +80,7 @@ Truncated and freshly rebuilt files are why so many samples have no VirusTotal r
 ## Still open
 
 - Keep the "probe and leave" counter running as an early warning that bots can spot the honeypot (it found the `!` fingerprint above).
-- More disguise, one change at a time: fake users and filesystem (`honeyfs`), `/proc` contents. The SSH banner already matches Debian 12.
+- More disguise, one change at a time: `/proc` contents next. The SSH banner already matches Debian 12, and the users and filesystem were done Dec 20.
 - A log retention policy.
 
 ## Related

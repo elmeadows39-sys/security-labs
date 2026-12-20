@@ -1,4 +1,7 @@
 # Wazuh SIEM Setup — wazuh-04
+
+> **Original setup notes (March 2026, flat network, Wazuh 4.14.3).** Kept as a record of the build. The server now runs **4.14.11** on VLAN 10 (192.168.10.80) with 20 agents; current state, agents and custom rules are on the [wazuh-04 page](README.md).
+
 **Last Updated:** 2026-03-07
 **VM ID:** 100
 **Hostname:** wazuh-04
@@ -188,21 +191,7 @@ systemctl start wazuh-agent
 ```
 
 ### Enrolled Agents
-| Agent Name | LXC/VM ID | IP Address | Version | Status |
-|------------|-----------|------------|---------|--------|
-| pihole-01 | 101 | 192.168.1.225 | 4.14.3 | ✅ Active |
-| unbound-01 | 102 | 192.168.1.84 | 4.14.3 | ✅ Active |
-| uptime-kuma-01 | 103 | 192.168.1.4 | 4.14.3 | ✅ Active |
-| vaultwarden-01 | 104 | 192.168.1.195 | 4.14.3 | ✅ Active |
-| caddy-01 | 105 | 192.168.1.107 | 4.14.3 | ✅ Active |
-| wireguard-01 | 109 | 192.168.1.110 | 4.14.3 | ✅ Active |
-| nextcloud-01 | 112 | 192.168.1.45 | — | ⏳ Pending rebuild |
-| collabora-01 | 113 | — | — | ⏳ Pending rebuild |
-| jellyfin-01 | 107 | 192.168.1.227 | — | ⏳ Pending |
-| opnsense-01 | 111 | — | — | ⏳ Pending |
-| immich-01 | 114 | — | — | ⏳ Pending |
-| backup-01 | 106 | — | — | 🗑️ To be deleted |
-| ssh-01 | 108 | 192.168.1.96 | — | 🗑️ To be deleted |
+See the [current agent list](README.md#agents). The March table (13 hosts on the flat network, several pending rebuild) is out of date.
 
 ---
 
