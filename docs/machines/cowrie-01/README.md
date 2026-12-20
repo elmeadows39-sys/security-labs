@@ -80,7 +80,7 @@ Truncated and freshly rebuilt files are why so many samples have no VirusTotal r
 ## Still open
 
 - Keep the "probe and leave" counter running as an early warning that bots can spot the honeypot (it found the `!` fingerprint above).
-- More disguise, one change at a time: fake users and filesystem (`honeyfs`), `/proc` contents. The SSH banner already matches Debian 12.
+- More disguise, one change at a time: `/proc` contents next. The SSH banner already matches Debian 12, and the users and filesystem were done Dec 20.
 - A log retention policy.
 
 ## Related
