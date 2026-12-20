@@ -86,7 +86,7 @@ docker run -d --name dionaea --restart unless-stopped --network host \
 - Telnet (23) gets the most connections (Mirai-style botnets), but every capture so far arrived over SMB.
 - Disk use stayed under 20%.
 
-**Seen from outside.** An nmap scan from a phone hotspot showed only the expected ports open. It also **named ports 445 and 1433 "Dionaea honeypot"**: the stock service banners are well-known fingerprints. Worms like WannaCry don't check, but a human attacker would. Disguising those banners is a possible next step.
+**Seen from outside.** An nmap scan from a phone hotspot showed only the expected ports open. It also **named ports 445 and 1433 "Dionaea honeypot"**: the stock service banners are well-known fingerprints. Worms like WannaCry don't check, but a human attacker would. Disguising those banners is a possible next step. **SMB done (Dec 19):** the domain and server name were changed in `smb.yaml` (`WORKGROUP` / `FILESRV01`), which removes the `HOMEUSER-xxxxxx` string nmap matches on. WannaCry captures continued the same day. FTP, HTTP and MSSQL still use stock banners.
 
 **First five days (Dec 13–17, UTC days).**
 
@@ -138,7 +138,7 @@ It runs from `/etc/cron.d/dionaea-watchdog` every 5 minutes. In normal operation
 - The Kuma check already retries twice, so this alert was a real outage, not a blip.
 
 Still to do:
-- Possibly change the fingerprinted banners.
+- Disguise the FTP, HTTP and MSSQL banners (SMB done Dec 19).
 - Review the watchdog's restarts after a few weeks.
 
 ## Related
