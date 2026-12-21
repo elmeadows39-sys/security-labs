@@ -36,7 +36,7 @@ Every widget reads through a **dedicated read-only account or token**: a read-on
 | **Calendar** | One month grid with two feeds: Personal (Nextcloud) and Money (the bills calendar feed above) |
 | **Home** | Thermostat card (Home Assistant) |
 
-Each tab has its own color, set in Homepage's `custom.css`, and the page tints to match the active tab.
+Each tab has its own color, set in Homepage's `custom.css`, and the page tints to match the active tab. Two tabs also carry a Star Wars touch from images I picked: a faint watermark behind the Security tab, and a small repeating symbol pattern on the Lab tab (the cards there are made solid so the pattern only shows in the gaps). The pattern sits on `#inner_wrapper`, the element that actually scrolls, so it moves with the page.
 
 ## Design decisions
 
