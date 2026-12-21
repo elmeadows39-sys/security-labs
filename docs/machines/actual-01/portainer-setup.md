@@ -1,5 +1,7 @@
 # Portainer CE Setup
 
+> **Original setup notes (March 2026, flat network).** Kept as a record of the install. The IPs and container numbers below are from before the VLAN move. Portainer now runs on actual-01 (**CT 110 on pve-node3, `192.168.10.40`**, version 2.45.5), and the agents are on the Trusted VLAN; current state is on the [actual-01 page](README.md). The `--trusted-origins` and Caddy notes still apply.
+
 **meadows-lab.com Homelab | March 2026**
 
 ---
@@ -91,6 +93,8 @@ docker run -d -p 9001:9001 \
 ---
 
 ## Connected Environments
+
+*(March 2026 list on the flat network — out of date; WireGuard's container was retired in November and Mealie, Obsidian and Habitica were added in December.)*
 
 | Name | IP | Agent Port | Status |
 |------|----|------------|--------|
