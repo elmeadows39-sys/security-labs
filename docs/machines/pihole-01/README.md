@@ -44,6 +44,7 @@ The full DNS design, incidents and testing commands are in the **[Pi-hole + Unbo
 | Sep 26 | Became the household DNS server |
 | Oct–Nov | Pi-hole v6 updates; local records added for each new app |
 | Dec 3 | pihole-02 built from a Teleporter export of this server |
+| Dec 22 | Core 6.7 / Web 6.6.2 / FTL 6.9.1 on both Pi-holes, one at a time. The update rewrites `/etc/cron.d/pihole` (Pi-hole's jobs now run as the unprivileged `pihole` user), so Wazuh's file-integrity check raised an alert a few hours later — expected |
 
 ## Problems hit (and fixes)
 

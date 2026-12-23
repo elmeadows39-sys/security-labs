@@ -5,7 +5,7 @@
 | **Role** | Watches every service and node in the lab and pings Discord when something goes down or comes back |
 | **Type** | Proxmox LXC 103 on `pve-node2` |
 | **OS** | Debian 12 |
-| **Software** | Uptime Kuma **2.5.12** (native Node.js install under pm2) |
+| **Software** | Uptime Kuma **2.5.13** (native Node.js install under pm2) |
 | **Network** | Trusted — VLAN 10, `192.168.10.10` · `https://kuma.meadows-lab.com` |
 | **Status** | Running · about 28 monitors |
 
@@ -52,6 +52,7 @@ Conventions: HTTPS monitors ignore TLS errors (internal certificates); services 
 | Nov | 2.5.12; app monitors added as the small apps arrived; WireGuard monitor removed when wg-easy retired |
 | Dec 5 | **Moved to pve-node2** |
 | Dec 11 | `pct reboot` left this container stopped. Kuma was unreachable until `pct start` |
+| Dec 22 | 2.5.13 (data backed up first, snapshot deleted after) |
 
 ## Problems hit (and fixes)
 

@@ -7,7 +7,7 @@
 | **OS** | Debian 12 |
 | **Resources** | 1 vCPU · 512 MB RAM · 8 GB disk |
 | **Network** | DMZ — VLAN 30, `192.168.30.10/24` |
-| **Software** | Cowrie **3.1.12** (git install, Python venv, systemd service) |
+| **Software** | Cowrie **3.1.13** (git install, Python venv, systemd service) |
 | **Status** | **Live** — WAN TCP 22 forwarded here since Oct 29, 2026 |
 
 ## Why it exists
@@ -31,12 +31,13 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 | Oct 23 | DMZ isolated from the LAN and Trusted networks |
 | Oct 29 | **Exposed to the internet**: scanners in one minute, a cryptominer in 24 hours ([write-up](goes-live.md)) |
 | Oct 30 | Fresh install on Cowrie 3.x |
-| Nov–Dec | Kept current with each release (3.1.5 → 3.1.12), using a snapshot → upgrade → traffic check → delete-snapshot routine |
+| Nov–Dec | Kept current with each release (3.1.5 → 3.1.13), using a snapshot → upgrade → traffic check → delete-snapshot routine |
 | Dec 6 | Identity changed `svr04` → `web01`; fingerprinting study |
 | Dec 10–13 | Probe counter found a real fingerprint: one bot family's capability test ran `if ! …`, and Cowrie answered `sh: line 1: !: command not found`, so 77% of probing sessions left. Reported upstream ([cowrie/cowrie#40870](https://github.com/cowrie/cowrie/issues/40870)), fixed in the next release |
 | Dec 14 | **3.1.12 deployed**: downloads went from 0–4 a day to 29 the same day. No `!` errors since |
 | Dec 16 | Sample review automated (`vt-auto`) |
 | Dec 20 | Custom filesystem (`fs-web01.pickle`, built with Cowrie's `fsctl`): `phil` → `dmorgan`, Debian 12 account files, matching hostname, shell histories. First 6 sessions: `web01` in 5, `phil`/`svr04` in none |
+| Dec 22 | **3.1.13** deployed (same routine); hostname and custom filesystem carried over |
 
 ## Monitoring & protection
 
@@ -81,7 +82,6 @@ Truncated and freshly rebuilt files are why so many samples have no VirusTotal r
 
 - Keep the "probe and leave" counter running as an early warning that bots can spot the honeypot (it found the `!` fingerprint above).
 - More disguise, one change at a time: `/proc` contents next. The SSH banner already matches Debian 12, and the users and filesystem were done Dec 20.
-- A log retention policy.
 
 ## Related
 
