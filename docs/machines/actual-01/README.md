@@ -62,7 +62,7 @@ Each tab has its own color, set in Homepage's `custom.css`, and the page tints t
 | Container starved during the weekly AIDE scan | 768 MB RAM was too little | Raised to 1.5 GB (AIDE was later removed lab-wide, Dec 2026) |
 | 26 zombie processes | Homepage's health-check `wget`s never reaped | Recreated with `--init` |
 | Bills ping failed once (HTTP 500) | Actual was briefly unavailable | systemd retry |
-| Portainer login "Origin invalid" behind Caddy | Proxy origin not trusted | `--trusted-origins` |
+| Portainer login "Origin invalid" behind Caddy | Proxy origin not trusted | `--trusted-origins https://portainer.meadows-lab.com` (scheme required since 2.41) |
 | Steps couldn't sync automatically | iOS blocks Health reads while locked | One-tap Home Screen shortcut |
 
 ## Related
