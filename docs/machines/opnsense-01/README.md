@@ -4,7 +4,7 @@
 |---|---|
 | **Role** | The edge of the network: routing, firewall, DHCP, VPN, IDS and port forwards for every network in the house |
 | **Type** | Physical: HP Z240 SFF, Intel I340 4-port NIC (igb), 500 GB HDD (ZFS) |
-| **OS** | OPNsense **26.7.11** (FreeBSD 15) |
+| **OS** | OPNsense **26.7.11p1** (FreeBSD 15) |
 | **Interfaces** | WAN `igb0` (ISP fiber, DHCP) · LAN `igb1` trunk: household `192.168.1.1` untagged + VLAN 10 `.10.1`, VLAN 20 `.20.1`, VLAN 30 `.30.1` tagged · WireGuard `wg0` |
 | **Status** | Edge router since Oct 10, 2026 |
 
@@ -56,7 +56,7 @@
 | Oct 29 | Cowrie forwarded to the internet |
 | Nov 1–7 | WireGuard moved in; Suricata on WAN; rules migrated; Suricata → Wazuh |
 | Dec 11 | Rule for Kuma → Dionaea |
-| Dec 13 | 26.7.11 (Wazuh agent 4.14.11); Dionaea forwarded to the internet |
+| Dec 13 | 26.7.11 → 26.7.11p1 (Wazuh agent 4.14.11); Dionaea forwarded to the internet |
 | Dec 14 | Suricata added on the IoT VLAN; outside port scan confirmed only the honeypot ports are open |
 
 ## Problems hit (and fixes)

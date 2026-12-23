@@ -138,7 +138,7 @@ It runs from `/etc/cron.d/dionaea-watchdog` every 5 minutes. In normal operation
 - The Kuma check already retries twice, so this alert was a real outage, not a blip.
 
 Still to do:
-- Disguise the FTP, HTTP and MSSQL banners (SMB done Dec 19).
+- ~~Disguise the FTP, HTTP and MSSQL banners~~ Done Dec 21 except MSSQL: SMB renamed Dec 19; FTP already answers `220 DiskStation FTP server ready.`; HTTP now serves an nginx welcome page instead of a directory listing. The MSSQL version is hard-coded in Dionaea's `tds.py`, so it stays (nmap can still name port 1433).
 - Review the watchdog's restarts after a few weeks.
 
 ## Related
