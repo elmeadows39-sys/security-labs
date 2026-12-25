@@ -156,3 +156,5 @@ opnsense.meadows-lab.com {
 ## Carry-forward
 
 The planned dedicated OPNsense box (HP Z240) was staged with the same overlapping layout. The same design will be applied before its cutover: one interface on the flat network, VLANs on a parent interface with no IP.
+
+**Update (Oct 10, 2026):** the Z240 went in as the edge router itself, which removed the double NAT and this whole class of problem. See the [cutover write-up](z240-edge-cutover.md).

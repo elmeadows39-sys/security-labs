@@ -133,13 +133,12 @@ Run from a wired PC on the switch (testing) and a phone on mobile data (communic
 ## Follow-ups (completed after the cutover)
 
 - **Wazuh agent enrolled** (Oct 11) — the agent key isn't part of the exported config, so the Z240 enrolled fresh as a new agent.
-- **WireGuard restored** (Oct 13) — OPNsense now keeps a DNS-only Cloudflare record current through its dynamic DNS plugin (scoped API token), with one port forward to the VPN container. See [wireguard-setup.md](wireguard-setup.md).
+- **WireGuard restored** (Oct 13) — OPNsense now keeps a DNS-only Cloudflare record current through its dynamic DNS plugin (scoped API token), with one port forward to the VPN container. See [wireguard-setup.md](wireguard-setup.md). (On Nov 1 the VPN moved into OPNsense itself.)
 - **Proxmox host moved onto VLAN 10** (Oct 16) — the host left the flat network; NFS to the Nextcloud and Immich VMs now stays within one VLAN. Restart-tested Oct 19.
 - **Gateway monitoring and automatic config backups** (Oct 16–17) — WAN quality is recorded for outage investigation, and the firewall uploads its config to Nextcloud on every change.
 - **DMZ isolated in both directions** (Oct 23) — the house LAN and the Trusted VLAN are now blocked from the DMZ, with one pass rule so the uptime monitor can still check the honeypot.
 - **Network diagram redrawn** (Diagram 3.0).
-
-## Still Open
-
-- Upgrade to the OPNsense 26.7 series (26.1 is end of life).
-- Expose the honeypot to the internet through a WAN port forward, then retry Suricata → Wazuh on the Intel NICs.
+- **Old firewall VM deleted** (Oct 26), after two weeks as the rollback path.
+- **Upgraded to OPNsense 26.7** (Oct 29).
+- **Honeypot exposed to the internet** (Oct 29). See [the write-up](machines/cowrie-01/goes-live.md).
+- **Suricata → Wazuh working** (Nov 7).

@@ -53,11 +53,13 @@ Cowrie logs these as `cowrie.session.file_download`, but **every copy was trunca
 
 ## The fix: change the stock identity
 
-Cowrie's defaults live in `src/cowrie/data/etc/cowrie.cfg.dist` (3.x has no `etc/cowrie.cfg.dist`). The stock hostname **`svr04`** is the most widely known Cowrie fingerprint. My `etc/cowrie.cfg` overrides only these `[honeypot]` values:
+Cowrie's defaults live in `src/cowrie/data/etc/cowrie.cfg.dist` (3.x has no `etc/cowrie.cfg.dist`). The stock hostname **`svr04`** is the most widely known Cowrie fingerprint. My `etc/cowrie.cfg` overrides these values (shown with the Dec 23 correction below):
 
 ```ini
 [honeypot]
 hostname = web01
+
+[shell]
 kernel_version = 6.1.0-28-amd64
 kernel_build_string = #1 SMP PREEMPT_DYNAMIC Debian 6.1.119-1 (2024-11-22)
 ```
@@ -85,6 +87,12 @@ I reported it as [cowrie/cowrie#40870](https://github.com/cowrie/cowrie/issues/4
 
 **Lesson:** a sudden drop in downloads can mean the honeypot failed a test, not that attackers went quiet. Watching the "command not found" errors is a cheap early warning.
 
+## Correction (Dec 23): the kernel settings go under `[shell]`
+
+I first put all three overrides under `[honeypot]`. The hostname worked, but Cowrie reads `kernel_version` and `kernel_build_string` from `[shell]`, so it ignored mine and `uname -a` kept giving the stock kernel for two and a half weeks. Moving the two lines to `[shell]` and restarting fixed it, confirmed with `uname -a` in a test session.
+
+My earlier check only searched the recordings for the hostname. **Lesson:** test every value you change, not just the easiest one to search for.
+
 ## Lessons
 
 1. **Bots verify before they deploy.** Arithmetic, `/proc`, quoting and canary strings are all cheap tests that catch a lazy emulator.
@@ -94,7 +102,7 @@ I reported it as [cowrie/cowrie#40870](https://github.com/cowrie/cowrie/issues/4
 
 ## Next
 
-- **"Probe and leave" counter:** count sessions that run fingerprint probes and disconnect without sending a file. A rising count would be an early warning that bots can spot the honeypot.
+- ~~**"Probe and leave" counter**~~ Done: it counts sessions that probe and disconnect without sending a file, and it found the `!` gap above.
 - Watch the new-sample rate (baseline ~4–8 new hashes a week) to see whether `web01` brings in more payloads.
-- More disguise, one change at a time: SSH banner, fake users and filesystem (`honeyfs`), `/proc` contents.
+- More disguise, one change at a time: `/proc` contents next. The SSH banner already matches Debian 12. Fake users and files were done Dec 20 with `fsctl` (Cowrie 3.x has no `honeyfs` folder; file contents live inside the filesystem pickle).
 - Find out why stdin-piped uploads are truncated.

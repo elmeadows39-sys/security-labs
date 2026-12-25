@@ -58,10 +58,10 @@ Mounted by UUID. NFS traffic stays inside VLAN 10, with no routing ([partition l
 | Early 2026 | Single Proxmox host on the flat network; OPNsense ran here as VM 111 |
 | Oct 10 | OPNsense moved to dedicated hardware ([cutover](../../z240-edge-cutover.md)); VM 111 retired |
 | Oct 16 | Host moved to VLAN 10 (`192.168.10.5`); restart-tested Oct 19 |
-| Nov 8 | A forgotten snapshot filled `ssd-thin` overnight and paused three VMs. Fixed, and led to the same-day snapshot rule |
+| Nov 8 | A forgotten snapshot filled `ssd-thin` overnight and paused two VMs (Wazuh and Nextcloud). Fixed, and led to the same-day snapshot rule |
 | Dec 3 | Formed the cluster `meadows` with [pve-node2](../pve-node2/) and [pve-node3](../pve-node3/) |
 | Dec 5–7 | Uptime Kuma and actual-01 moved to other nodes; backups moved to PBS |
-| Dec 11–12 | Discard on all VM disks + trims: `ssd-thin` went from **82% to 46%** |
+| Dec 11–12 | Discard on all VM disks + trims: `ssd-thin` went from **82% to 40%** |
 
 ## Problems hit (and fixes)
 

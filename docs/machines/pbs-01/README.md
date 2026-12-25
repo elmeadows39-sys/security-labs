@@ -17,7 +17,7 @@ For the full build story, including the least-privilege token, see the **[backup
 |---|---|---|
 | lab-pve | 100, 101, 102, 104, 105, 106, 107, 108, 114, 116 | Every third day, 04:00 |
 | pve-node2 | 103, 111 | Every third day, 04:00 |
-| pve-node3 | 110, 115, 117, 118 | Every third day, 04:30 |
+| pve-node3 | 110, 115, 117, 118, 119 | Every third day, 04:30 |
 
 ## Design decisions
 
@@ -27,7 +27,7 @@ For the full build story, including the least-privilege token, see the **[backup
 - **Daily verify.** Each snapshot is checked against its stored checksums and re-verified every 30 days.
 - **Doesn't back itself up** into its own datastore.
 
-## Numbers (Dec 8, before Dionaea, Mealie and Obsidian were added)
+## Numbers (Dec 8, before Dionaea, Mealie, Obsidian and Habitica were added)
 
 | | |
 |---|---|

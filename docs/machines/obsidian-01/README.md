@@ -8,7 +8,7 @@
 | **Resources** | 1 vCPU · 1 GB RAM · 8 GB disk |
 | **Software** | CouchDB **3.5** (Docker Compose, pinned) |
 | **Network** | Trusted — VLAN 10, `192.168.10.118` · `https://obsidian.meadows-lab.com` |
-| **Status** | Server running since Dec 11, 2026 · **client side not set up yet** |
+| **Status** | Server running since Dec 11, 2026 · **no clients connected yet** |
 
 The full build (CouchDB config, CORS, secrets and verification) is in the **[LiveSync write-up](livesync.md)**.
 
@@ -37,7 +37,7 @@ The full build (CouchDB config, CORS, secrets and verification) is in the **[Liv
 
 ## Still open
 
-- Install Obsidian on the laptop and phone, set up LiveSync with an encryption passphrase, and back up the vault before the first sync.
+- Connect the clients. Obsidian is on the laptop with a local vault (since Dec 12); LiveSync, its encryption passphrase and the phone are still to do. Back up the vault before the first sync.
 
 ## Related
 

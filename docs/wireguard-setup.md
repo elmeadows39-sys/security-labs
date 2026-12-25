@@ -1,5 +1,7 @@
 # WireGuard VPN Setup (wg-easy)
 
+> **Retired.** On Nov 1, 2026 WireGuard moved into OPNsense's built-in version (UDP 51821, tunnel network 10.9.0.0/24), and this container was deleted on Nov 7. Kept as a record of the wg-easy setup; "now" below means October 2026. The dynamic DNS section still applies. Current state is on the [opnsense-01 page](machines/opnsense-01/README.md).
+
 **Originally built:** 2026-02-21
 **Rebuilt for the new edge router:** 2026-10-13
 
@@ -241,4 +243,4 @@ Run System → Firmware → Status → **Check for updates** to refresh the list
 
 ## Future
 
-Moving WireGuard from wg-easy into OPNsense's built-in WireGuard would remove a container and keep VPN, firewall and DDNS in one place. Not urgent — the current setup works.
+Moving WireGuard from wg-easy into OPNsense's built-in WireGuard would remove a container and keep VPN, firewall and DDNS in one place. **Done Nov 1, 2026.**

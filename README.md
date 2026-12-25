@@ -35,7 +35,7 @@ The edge is a dedicated **OPNsense firewall on bare metal (HP Z240)**, which seg
 
 ### Firewall highlights ([opnsense-01](docs/machines/opnsense-01/))
 
-- **WAN inbound:** only WireGuard and the honeypot port forward. Private and bogon networks are blocked.
+- **WAN inbound:** only WireGuard and the honeypot port forwards. Private and bogon networks are blocked.
 - **DMZ:** can reach the internet and nothing private. LAN and Trusted are blocked *from* the DMZ, with two single-host rules so Uptime Kuma can health-check each honeypot.
 - **IoT:** DNS to the Pi-holes only, internet, and an alias rule for the TVs → Plex.
 - **Suricata IDS** on the WAN and the IoT VLAN (detect-only, Emerging Threats rules), feeding Wazuh.
@@ -69,7 +69,7 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 | **Security** | [wazuh-04](docs/machines/wazuh-04/) SIEM · [cowrie-01](docs/machines/cowrie-01/) SSH honeypot (live) · [dionaea-01](docs/machines/dionaea-01/) malware-capture honeypot (live) |
 | **Network** | [opnsense-01](docs/machines/opnsense-01/) · [pihole-01](docs/machines/pihole-01/) · [pihole-02](docs/machines/pihole-02/) · [unbound-01](docs/machines/unbound-01/) · [caddy-01](docs/machines/caddy-01/) |
 | **Monitoring & backup** | [uptime-kuma-01](docs/machines/uptime-kuma-01/) · [pbs-01](docs/machines/pbs-01/) |
-| **Apps** | [vaultwarden-01](docs/machines/vaultwarden-01/) · [nextcloud-aio-02](docs/machines/nextcloud-aio-02/) · [immich-01](docs/machines/immich-01/) · [actual-01](docs/machines/actual-01/) (Actual, Homepage, Portainer, small apps) · [homeassistant-01](docs/machines/homeassistant-01/) · [mealie-01](docs/machines/mealie-01/) · [obsidian-01](docs/machines/obsidian-01/) · [habitica-01](docs/machines/habitica-01/) · [jellyfin-02](docs/machines/jellyfin-02/) (off) |
+| **Apps** | [vaultwarden-01](docs/machines/vaultwarden-01/) · [nextcloud-aio-02](docs/machines/nextcloud-aio-02/) · [immich-01](docs/machines/immich-01/) · [actual-01](docs/machines/actual-01/) (Actual, Homepage, Portainer, small apps) · [homeassistant-01](docs/machines/homeassistant-01/) · [mealie-01](docs/machines/mealie-01/) · [obsidian-01](docs/machines/obsidian-01/) · [habitica-01](docs/machines/habitica-01/) (off) · [jellyfin-02](docs/machines/jellyfin-02/) (off) |
 
 ---
 
@@ -102,18 +102,18 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 - **Self-healing honeypot:** a watchdog restarts Dionaea when its SMB listener hangs ([incident](docs/machines/dionaea-01/#incident-smb-listener-hang-dec-17-2026)).
 - **Suricata → Wazuh**, and **WireGuard moved into OPNsense** (one less container).
 - **Home Assistant**, **Mealie**, **Habitica**, and an **Obsidian sync server** ([write-up](docs/machines/obsidian-01/livesync.md)).
-- **Thin-pool cleanup:** discard + trim took the SSD pool from 82% to 46%.
+- **Thin-pool cleanup:** discard + trim took the SSD pool from 82% to 40%.
 
 ## In progress
 
 - A second SSD for lab-pve.
-- Obsidian clients (laptop + phone).
+- Connecting the Obsidian clients to the sync server (the laptop has a local vault; the phone is next).
 - An updated network diagram.
 
 ## Planned
 
 - An off-site backup copy (PBS sync job).
-- Replace node 2 with a desktop that has gigabit Ethernet.
+- A newer desktop as the main node, with lab-pve taking over from the laptop node (which only has 100 Mb Ethernet).
 - CIS benchmark hardening on the remaining hosts.
 
 ---

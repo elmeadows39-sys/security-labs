@@ -3,6 +3,8 @@
 ## Overview
 Pi-hole handles network-wide DNS filtering and ad blocking for the whole household. Unbound runs beside it as a recursive resolver, so DNS is answered by querying the root and authoritative servers directly instead of relying on an upstream provider like Google (8.8.8.8) or Cloudflare (1.1.1.1).
 
+> **Update (Dec 3, 2026):** there are now **two** Pi-holes. [pihole-02](machines/pihole-02/README.md) (`192.168.10.111`) runs on a different node with its own Unbound, OPNsense hands out both addresses, and settings sync from this one every 15 minutes. The rest of this page describes the first Pi-hole and its resolver, unbound-01.
+
 ## Why This Setup
 A third-party DNS provider sees and can log every lookup a network makes. With Unbound resolving recursively, no single outside provider receives the full query stream, and Pi-hole gives visibility into what every device is asking for — useful both for privacy and as a security signal.
 
@@ -27,9 +29,9 @@ flowchart LR
 Both containers originally lived on the flat household network (192.168.1.x) and were moved onto the Trusted VLAN during the VLAN migration.
 
 ## How Clients Reach Pi-hole
-- **DHCP:** OPNsense's Kea DHCP hands out **192.168.10.110** as the only DNS server on the household LAN and the IoT VLAN.
-- **IoT firewall rule:** IoT devices may reach Pi-hole on port 53 and nothing else on the private networks — so a smart TV can't bypass filtering by using its own hard-coded resolver inside the lab.
-- **Lab containers** use Pi-hole as their nameserver (Pi-hole itself uses 127.0.0.1). The honeypot in the DMZ is the deliberate exception: it uses public resolvers so it never touches internal DNS.
+- **DHCP:** OPNsense's Kea DHCP hands out **192.168.10.110** and **192.168.10.111** (pihole-02, since Dec 3) on the household LAN and the IoT VLAN. No public resolver is on the list, so clients can't skip the filtering.
+- **IoT firewall rule:** IoT devices may reach the two Pi-holes on port 53 and nothing else on the private networks — so a smart TV can't bypass filtering by using its own hard-coded resolver inside the lab.
+- **Lab containers** list both Pi-holes as nameservers (each Pi-hole uses 127.0.0.1 for itself). The honeypots in the DMZ are the deliberate exception: they use public resolvers so they never touch internal DNS.
 - **Local names:** Pi-hole's Local DNS Records point every `*.meadows-lab.com` service at the Caddy reverse proxy (192.168.10.20), which holds a Let's Encrypt wildcard certificate.
 
 ## Unbound Configuration
@@ -87,7 +89,7 @@ The `ad` (Authenticated Data) flag on the good answer, together with SERVFAIL on
 
 ### March 21 — Internet down, lab fine
 External sites failed while every internal service worked. Unbound was healthy on 5335, but a Proxmox housekeeping task had restarted it and two competing Unbound processes stopped it binding properly. A manual `systemctl start unbound` cleared it, and devices recovered once their DNS caches flushed.
-**Lesson:** Unbound is a single point of failure for all outside DNS — serve-expired (below) now softens short outages.
+**Lesson:** Unbound is a single point of failure for all outside DNS — serve-expired (above) now softens short outages, and since December pihole-02 has its own separate Unbound.
 
 ### May 26 — Removing the 1.1.1.1 fallback
 For months a public resolver had to stay in the chain as a fallback. The cause: Unbound's access control only allowed 192.168.1.0/24, so it refused queries from the firewall on VLAN 10. Adding `192.168.10.0/24` fixed it, and the network has run fully self-hosted DNS since.
@@ -116,4 +118,4 @@ Both containers showed ~25-second console logins and a flood of AppArmor denials
 - **Homepage dashboard** shows Pi-hole stats through a dedicated read-only app password.
 
 ## Result
-Every device in the house — including isolated IoT devices — is filtered by Pi-hole and resolved recursively by Unbound, with no third-party DNS provider in the chain and cache-backed resilience against short upstream failures.
+Every device in the house — including isolated IoT devices — is filtered by Pi-hole and resolved recursively by Unbound, with no third-party DNS provider in the chain, a second DNS server on another node, and cache-backed resilience against short upstream failures.

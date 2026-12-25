@@ -143,7 +143,9 @@ Then the living room TV was moved to the 5 GHz IoT SSID: streaming apps worked, 
 
 ## Next Steps
 
-- Move the bedroom TV, thermostat, and camera onto IoT, with reservations for each.
-- Add the bedroom TV to the Plex rule's source (one alias for both TVs).
+- ~~Move the bedroom TV, thermostat, and camera onto IoT, with reservations for each.~~ Done in October.
+- ~~Add the bedroom TV to the Plex rule's source (one alias for both TVs).~~ Done Oct 13: the `IoT_TVs` alias.
 - Packet capture on VLAN 20 to see what each device actually talks to.
-- Confirm the setup carries over cleanly when OPNsense moves to dedicated hardware.
+- ~~Confirm the setup carries over cleanly when OPNsense moves to dedicated hardware.~~ It did, on [Oct 10](z240-edge-cutover.md).
+
+The current device list and rules are on the [iot-devices page](machines/iot-devices/README.md).

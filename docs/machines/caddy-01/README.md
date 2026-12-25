@@ -25,7 +25,7 @@ Browser → Pi-hole (name.meadows-lab.com → 192.168.10.20)
 
 ## Sites served
 
-dash (Homepage) · vault · pihole · pihole2 · kuma · wazuh · proxmox · pbs · opnsense · nextcloud · aio · immich · immichframe · actual · portainer · homeassistant · recipes (Mealie) · obsidian · jellyfin · weight · steps · calories · news
+dash (Homepage) · vault · pihole · pihole2 · kuma · wazuh · proxmox · pbs · opnsense · nextcloud · aio · immich · immichframe · actual · portainer · homeassistant · recipes (Mealie) · obsidian · habitica · jellyfin · weight · steps · calories · news · honeypots (history page)
 
 ## Design decisions
 

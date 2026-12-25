@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Role** | Smart-home hub. Today it runs the thermostat; it's the base for future automations |
+| **Role** | Smart-home hub. Today it covers the thermostat and both TVs; it's the base for future automations |
 | **Type** | Proxmox VM 115 on `pve-node3` |
 | **OS** | Home Assistant OS 18 (UEFI, q35) |
 | **Resources** | 2 vCPU · 4 GB RAM · 32 GB disk |
@@ -14,6 +14,7 @@
 | Device | How | Notes |
 |---|---|---|
 | **Sensi Lite thermostat** (on the IoT VLAN) | Community "Sensi" integration (cloud, refresh token) | The Sensi Lite has no HomeKit or local API, so a cloud integration is the only route |
+| **Both Roku TVs** (on the IoT VLAN) | Built-in Roku integration (local) | Each TV needs *Control by mobile apps → Network access* set to **Permissive** |
 
 The Homepage dashboard has a **Home** tab with a thermostat card (current, target, mode, running), read through an HA long-lived token.
 
@@ -38,6 +39,7 @@ The Homepage dashboard has a **Home** tab with a thermostat card (current, targe
 |---|---|---|
 | Couldn't find the UI on port 8123 | New HAOS releases listen on **port 80** | Use port 80 |
 | Reverse proxy settings in `configuration.yaml` ignored | HA 2026.8+ ignores the YAML `http:` block | Set the trusted proxy in the UI; removed the YAML |
+| Roku integration: "Failed to connect", though the TV answered on port 8060 | The TV's network access setting was on Default | Set it to Permissive on the TV |
 | No local control of the thermostat | Sensi Lite has no HomeKit or local API | Cloud integration |
 
 ## Still open

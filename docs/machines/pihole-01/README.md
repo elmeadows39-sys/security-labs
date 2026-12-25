@@ -16,7 +16,7 @@ The full DNS design, incidents and testing commands are in the **[Pi-hole + Unbo
 
 - **Filters every lookup** in the house. OPNsense's DHCP hands out both Pi-holes to the household LAN and the IoT VLAN, and lab guests list both.
 - **Local names:** every `*.meadows-lab.com` service has a Local DNS record pointing at [caddy-01](../caddy-01/), which serves it over HTTPS with a wildcard certificate. A few plain-HTTP devices (switch, IoT access point) point straight at the device.
-- **Source of truth for pihole-02.** Blocklists, local records and groups sync from here nightly.
+- **Source of truth for pihole-02.** Blocklists, local records and groups sync from here every 15 minutes.
 
 ## Design decisions
 

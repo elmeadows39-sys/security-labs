@@ -53,7 +53,7 @@ docker run -d --name dionaea --restart unless-stopped --network host \
 | **Disk** | The agent runs `df -P /` every 6 minutes; manager rule **100111** (level 10, at most once an hour) alerts at 90% or more. Rule **100112** (level 3, once an hour) records the normal reading, so the honeypot history page shows disk use per day. It matches only the line with the percentage (`\d+%\s+/`): without that, it matched df's header line first, and the hourly limit then hid the real reading. |
 | **Self-healing** | A watchdog cron (`/usr/local/bin/dionaea-watchdog`, every 5 minutes) restarts the container when the SMB listener's accept queue is full. See *Incident* below. Each restart is logged to the journal with the tag `dionaea-watchdog`. |
 | **Uptime** | Uptime Kuma TCP check on port 445. A narrow OPNsense rule lets **only** Kuma's IP reach the DMZ on that port, placed above the "Block Trusted → DMZ" rule. |
-| **Backups** | Nightly to Proxmox Backup Server, in lab-pve's job. |
+| **Backups** | Proxmox Backup Server, in lab-pve's job (every third day). |
 | **Patching** | Debian unattended-upgrades (security). The Dionaea image is a nightly tag, so container updates are done by hand and never auto-pulled. |
 
 ## Problems hit (and fixes)
@@ -86,7 +86,7 @@ docker run -d --name dionaea --restart unless-stopped --network host \
 - Telnet (23) gets the most connections (Mirai-style botnets), but every capture so far arrived over SMB.
 - Disk use stayed under 20%.
 
-**Seen from outside.** An nmap scan from a phone hotspot showed only the expected ports open. It also **named ports 445 and 1433 "Dionaea honeypot"**: the stock service banners are well-known fingerprints. Worms like WannaCry don't check, but a human attacker would. Disguising those banners is a possible next step. **SMB done (Dec 19):** the domain and server name were changed in `smb.yaml` (`WORKGROUP` / `FILESRV01`), which removes the `HOMEUSER-xxxxxx` string nmap matches on. WannaCry captures continued the same day. FTP, HTTP and MSSQL still use stock banners.
+**Seen from outside.** An nmap scan from a phone hotspot showed only the expected ports open. It also **named ports 445 and 1433 "Dionaea honeypot"**: the stock service banners are well-known fingerprints. Worms like WannaCry don't check, but a human attacker would. Disguising those banners is a possible next step. **SMB done (Dec 19):** the domain and server name were changed in `smb.yaml` (`WORKGROUP` / `FILESRV01`), which removes the `HOMEUSER-xxxxxx` string nmap matches on. WannaCry captures continued the same day. **HTTP done (Dec 21);** only MSSQL still gives itself away (see *Still to do* below).
 
 **First five days (Dec 13–17, UTC days).**
 
@@ -139,7 +139,7 @@ It runs from `/etc/cron.d/dionaea-watchdog` every 5 minutes. In normal operation
 
 Still to do:
 - ~~Disguise the FTP, HTTP and MSSQL banners~~ Done Dec 21 except MSSQL: SMB renamed Dec 19; FTP already answers `220 DiskStation FTP server ready.`; HTTP now serves an nginx welcome page instead of a directory listing. The MSSQL version is hard-coded in Dionaea's `tds.py`, so it stays (nmap can still name port 1433).
-- Review the watchdog's restarts after a few weeks.
+- Review the watchdog's restarts after a few weeks. **First automatic restart: Dec 21, 04:45**, with the 445 queue at 21, on a day with 62,088 connections (52,494 of them MSSQL password guessing on port 1433).
 
 ## Related
 

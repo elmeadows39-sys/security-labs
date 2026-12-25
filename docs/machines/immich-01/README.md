@@ -35,12 +35,8 @@ The original build (VM, Docker and NFS) is in the **[setup guide](setup.md)**.
 | Disk at 85% | 9 GB of old Docker images | Pruned (down to 56%); monthly prune cron |
 | ImmichFrame crash-looped | Config folder owned by root, image runs as uid 1000 | `chown 1000:1000` |
 | Immich wouldn't start on new storage | Each media folder needs a `.immich` marker file | Created them |
-| Some Google Photos videos never imported | Unknown; still open | Google Photos kept until resolved |
+| Some Google Photos videos seemed not to have imported | Never pinned down | Counts and a spot check matched in Dec 2026; one last Google export comes before anything is deleted there |
 | Videos in one album freeze after ~1 second | Unknown; parked | — |
-
-## Still open
-
-- A full stop/start so its disk's discard takes effect, then a trim.
 
 ## Related
 

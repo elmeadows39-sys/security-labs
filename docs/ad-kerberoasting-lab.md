@@ -6,7 +6,7 @@ This lab simulates two common Active Directory credential attacks — RDP brute 
 
 **Environment:**
 - Domain Controller: `win-server-01` (VM 113) — Windows Server 2019, meadows-lab.local
-- Attacker: `kali-02` (VM) — Kali Linux 2025.4
+- Attackers: `kali-01` (Part 1) and its rebuild `kali-02` (Part 2) — Kali Linux 2025.4
 - SIEM: Wazuh 4.x (wazuh-04)
 - Sysmon installed on win-server-01 with SwiftOnSecurity config
 
@@ -141,7 +141,7 @@ Get-WinEvent -LogName Security | Where-Object {$_.Id -eq 4769} | Select-Object -
 
 ### Custom Rule — 100020
 
-A custom Wazuh rule was written to detect RC4-encrypted Kerberos service ticket requests (Ticket Encryption Type `0x17`), which is the signature of Kerberoasting. The rule excludes normal machine account ticket requests (`krbtgt`):
+A custom Wazuh rule was written to catch Kerberos service ticket requests (Event ID 4769) for anything other than the `krbtgt` account:
 
 ```xml
 <rule id="100020" level="12">
@@ -155,6 +155,8 @@ A custom Wazuh rule was written to detect RC4-encrypted Kerberos service ticket 
   <group>windows,kerberoasting,credential_access</group>
 </rule>
 ```
+
+> **Limitation:** the RC4 ticket type (`0x17`) is the real signature of Kerberoasting, but this rule doesn't check for it, even though its description says "RC4". It fires on any 4769 whose service isn't `krbtgt`. That was fine in a lab with one attacker. A production version should also match `win.eventdata.ticketEncryptionType` on `0x17` and skip machine accounts (names ending in `$`).
 
 **Troubleshooting note:** The rule initially used `<if_sid>92652</if_sid>` which did not match. By querying the Wazuh archives directly, the 4769 events were confirmed to be matching rule `60106` — updating `if_sid` to `60106` caused the rule to fire immediately on the next attack.
 

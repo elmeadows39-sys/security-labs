@@ -31,7 +31,7 @@ An **mDNS repeater** between Trusted and IoT lets phones find the TVs for castin
 
 ## What the Pi-hole sees
 
-Both TVs use the Pi-holes. In one day the living room TV made about 2,700 lookups, including Roku's telemetry endpoint, which is blocked. Some Roku models may fall back to hard-coded DNS, and that's still under watch.
+Both TVs use the Pi-holes. In one day the living room TV made about 2,700 lookups, including Roku's telemetry endpoint, which is blocked. Some Roku models are known to fall back to hard-coded DNS; a check of the firewall's state table on Dec 13 found nothing going to 8.8.8.8 or 8.8.4.4 from either TV.
 
 ## Open issues
 

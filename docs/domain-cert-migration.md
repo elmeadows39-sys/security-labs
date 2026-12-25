@@ -1,6 +1,8 @@
 # Domain & Wildcard Cert Migration Guide
 ## meadows-lab.com via Let's Encrypt + Cloudflare DNS-01 Challenge
 
+> **Original guide (early 2026, flat network).** The method still applies, but the addresses are from before the VLAN move: Caddy is now 192.168.10.20 and Pi-hole 192.168.10.110. The Caddy binary now comes ready-made from Caddy's download page, with the Cloudflare module included, instead of the two-hour `xcaddy` build in Step 2. Current state is on the [caddy-01 page](machines/caddy-01/README.md).
+
 This document covers the full migration from internal `.lab` domains with self-signed certs to trusted Let's Encrypt wildcard certs using Cloudflare DNS-01 challenge, served via Caddy reverse proxy.
 
 ---

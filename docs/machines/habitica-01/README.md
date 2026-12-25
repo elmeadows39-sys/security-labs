@@ -8,7 +8,7 @@
 | **Resources** | 2 vCPU · 2 GB RAM · 1 GB swap · 16 GB disk |
 | **Software** | `awinterstein/habitica-server:5.53.3` + `mongo:7.0` (Docker Compose) |
 | **Network** | Trusted — VLAN 10, `192.168.10.119` · `https://habitica.meadows-lab.com` |
-| **Status** | Running since Dec 12, 2026 |
+| **Status** | Built Dec 12, 2026 · **powered off since Dec 22, on purpose** (not in use yet; its Kuma monitor is paused) |
 
 ## Design decisions
 

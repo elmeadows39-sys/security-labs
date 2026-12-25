@@ -1,5 +1,7 @@
 # Immich Setup
 
+> **Original setup notes (early 2026, flat network).** Kept as a record of the build. immich-01 is now at 192.168.10.70 on VLAN 10 with 8 GB of RAM, served at `immich.meadows-lab.com`, and the iPhone backs up to it automatically. Current state is on the [immich-01 page](README.md).
+
 Self-hosted photo and video backup (Google Photos alternative) running on Docker in a Proxmox VM, with media stored on a shared NFS drive.
 
 ---

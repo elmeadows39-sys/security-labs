@@ -8,7 +8,7 @@
 | **Resources** | 4 vCPU · 8 GB RAM · 100 GB disk (ssd-thin, discard on) |
 | **Network** | Trusted — VLAN 10, `192.168.10.80` · `https://wazuh.meadows-lab.com` |
 | **Software** | Wazuh **4.14.11** all-in-one: manager, indexer (OpenSearch), dashboard, Filebeat |
-| **Status** | Running · 20 agents, 19 active (Jellyfin's is offline while that VM is off) |
+| **Status** | Running · 20 agents, 18 active (Jellyfin's and Habitica's are offline while those guests are off) |
 
 ## Why it exists
 
@@ -31,7 +31,7 @@ A homelab with no visibility is just a pile of services. Wazuh collects logs, fi
 | **Firewall** | opnsense-01 (Wazuh plugin; Suricata alerts come through it) |
 | **DNS** | pihole-01, pihole-02, unbound-01 |
 | **Core services** | caddy-01, vaultwarden-01, uptime-kuma-01, actual-01, pbs-01 |
-| **Apps** | nextcloud-aio-02, immich-01, mealie-01, obsidian-01, habitica-01, jellyfin-02 (off) |
+| **Apps** | nextcloud-aio-02, immich-01, mealie-01, obsidian-01, habitica-01 (off), jellyfin-02 (off) |
 | **Honeypots (DMZ)** | cowrie-01, dionaea-01 |
 
 Home Assistant OS doesn't support the agent; it's covered by Kuma and backups instead.

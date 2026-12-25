@@ -4,7 +4,7 @@
 
 This is the story of a planned hardware migration that didn't go to plan: moving OPNsense off a Proxmox VM onto dedicated hardware (an HP Z240), rolling it back, discovering a device on the network nobody knew was there, and ultimately losing the household's edge router. It's documented in full, including what was never solved, so the next attempt starts from evidence instead of guesses.
 
-Follow-up: [Router Replacement & the Dual-Homed OPNsense Routing Bug](router-replacement-opnsense-routing.md)
+Follow-ups: [Router Replacement & the Dual-Homed OPNsense Routing Bug](router-replacement-opnsense-routing.md), then the second attempt that worked, [Z240 Edge Cutover](z240-edge-cutover.md) (Oct 10, 2026)
 
 ---
 
@@ -108,7 +108,9 @@ Swapping routers then exposed a separate, long-hidden routing flaw in OPNsense, 
 - **Consumer routers can have model-specific reset procedures.** A normal reset press may only reboot.
 - **Rolling back is a valid outcome.** Documenting what was ruled out is what makes the next attempt faster.
 
-## Status
+## Status (as of late September 2026)
+
+**Update (Oct 10, 2026):** the second attempt succeeded, and the Layer 3 mystery went away once **VLAN hardware filtering** was disabled on the Intel card. The AX1300 is now the household access point and the Netgear is the IoT access point. See the [cutover write-up](z240-edge-cutover.md).
 
 | Item | Status |
 |---|---|

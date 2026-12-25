@@ -27,7 +27,8 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 
 | When | Change |
 |---|---|
-| May 2026 | Built on the flat network, Cowrie 2.9 ([original setup doc](setup.md)), then moved to the DMZ (VLAN 30) |
+| Mar 2026 | Built on the flat network, Cowrie 2.9 ([original setup doc](setup.md)) |
+| May 9 | Moved to the DMZ (VLAN 30) |
 | Oct 23 | DMZ isolated from the LAN and Trusted networks |
 | Oct 29 | **Exposed to the internet**: scanners in one minute, a cryptominer in 24 hours ([write-up](goes-live.md)) |
 | Oct 30 | Fresh install on Cowrie 3.x |
@@ -38,6 +39,7 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 | Dec 16 | Sample review automated (`vt-auto`) |
 | Dec 20 | Custom filesystem (`fs-web01.pickle`, built with Cowrie's `fsctl`): `phil` → `dmorgan`, Debian 12 account files, matching hostname, shell histories. First 6 sessions: `web01` in 5, `phil`/`svr04` in none |
 | Dec 22 | **3.1.13** deployed (same routine); hostname and custom filesystem carried over |
+| Dec 23 | Kernel version fixed: the two `kernel_*` settings belong under `[shell]`, not `[honeypot]`, so `uname -a` had still been giving the stock answer ([details](fingerprinting.md#correction-dec-23-the-kernel-settings-go-under-shell)) |
 
 ## Monitoring & protection
 
