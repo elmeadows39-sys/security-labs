@@ -55,7 +55,7 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 | 100030 | VirusTotal false-positive suppression | 0 |
 | 100010 / 100020 | RDP brute force / Kerberoasting ([AD lab](../../ad-kerberoasting-lab.md), retired) | 12 |
 
-**Malware sample review:** `vt-auto` runs every 6 hours. It finds Cowrie download/upload hashes that aren't on the known list yet, looks each one up on VirusTotal by hash (nothing is uploaded), adds it to the list with a label, reloads the manager and posts a summary to Discord. Samples VirusTotal doesn't know get a `review-` label until I look at them by hand. New samples alert once; repeats stay quiet. The list holds 86 reviewed samples (Dec 2026).
+**Malware sample review:** `vt-auto` runs every 6 hours. It finds Cowrie download/upload hashes that aren't on the known list yet, looks each one up on VirusTotal by hash (nothing is uploaded), adds it to the list with a label, reloads the manager and posts a summary to Discord. Samples VirusTotal doesn't know get a `review-` label until I look at them by hand. New samples alert once; repeats stay quiet. The list holds 97 reviewed samples (Dec 2026).
 
 **VirusTotal integration:** Wazuh's built-in integration looks up file-integrity events on VirusTotal, but only for **dionaea-01** (`<event_location>`). The free API allows 4 lookups a minute, and sending every host's file changes used about two-thirds of the day's lookups on routine system files.
 

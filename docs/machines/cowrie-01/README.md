@@ -40,13 +40,14 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 | Dec 20 | Custom filesystem (`fs-web01.pickle`, built with Cowrie's `fsctl`): `phil` → `dmorgan`, Debian 12 account files, matching hostname, shell histories. First 6 sessions: `web01` in 5, `phil`/`svr04` in none |
 | Dec 22 | **3.1.13** deployed (same routine); hostname and custom filesystem carried over |
 | Dec 23 | Kernel version fixed: the two `kernel_*` settings belong under `[shell]`, not `[honeypot]`, so `uname -a` had still been giving the stock answer ([details](fingerprinting.md#correction-dec-23-the-kernel-settings-go-under-shell)) |
+| Dec 25 | Identified the **Panchan** worm: 61 attempts from 57 IPs since Oct 30. 22 files with different hashes turned out to be cut-off copies of it ([write-up](panchan.md)) |
 
 ## Monitoring & protection
 
 | Layer | How |
 |---|---|
 | **SIEM** | Wazuh agent ships Cowrie's JSON log. Custom rules keep logins and commands **recorded but quiet** (level 5) and send **malware delivery to Discord** (downloads 100005 and uploads 100007, level 12). |
-| **Known-sample list** | A Wazuh CDB list of hashes already reviewed (86 so far, Dec 2026). Repeats of a known sample drop to level 5, so Discord only hears about **new** files. |
+| **Known-sample list** | A Wazuh CDB list of hashes already reviewed (97 so far, Dec 2026). Repeats of a known sample drop to level 5, so Discord only hears about **new** files. |
 | **Sample review** | `vt-auto` on the Wazuh server runs every 6 hours: it collects new hashes from the alerts, looks them up on VirusTotal by **hash only** (nothing is uploaded), adds them to the known list with a label and posts a summary to Discord. Files VirusTotal doesn't know are labelled for a manual look. Files never leave the DMZ. |
 | **Uptime** | Uptime Kuma TCP check on 2222, from the one allowed monitoring IP. |
 | **Backups** | Proxmox Backup Server, in lab-pve's job. |
@@ -58,7 +59,7 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 - **Scouts** that read the banner and leave, from professional scanners and compromised home devices.
 - **Password spraying** against `root` and `ubuntu`, with keyboard walks, `Admin@123` variants and vendor defaults.
 - **Shell fingerprinting** before any payload: arithmetic (`$((19+23))`), `/proc/self/stat` reads and canary strings. Cowrie passes the common checks.
-- **Malware:** XMRig cryptominers, trojans, droppers that install a miner and persist through cron, and a family (`kp2s_deface`) that always arrives truncated when it's streamed over SSH stdin.
+- **Malware:** the [Panchan](panchan.md) worm, XMRig cryptominers, trojans, droppers that install a miner and persist through cron, and a family (`kp2s_deface`) that always arrives truncated when it's streamed over SSH stdin.
 
 **Samples VirusTotal didn't know (Dec 2026).** Looked at by hand inside the DMZ (`file`, `strings`, never run):
 
@@ -79,6 +80,7 @@ Truncated and freshly rebuilt files are why so many samples have no VirusTotal r
 | The same samples kept alerting | Bots re-send identical files | Known-hash CDB list, so repeats drop to level 5 |
 | Time-filtered searches pulled in the wrong sessions | The container clock is UTC | Pass a timezone, or check the event timestamp in `cowrie.json` |
 | Most `kp2s` hashes aren't on VirusTotal | Stdin-piped uploads arrive truncated, so no complete file exists anywhere | Labelled as truncated in the known list; root cause still open |
+| One worm showed up as 23 different samples | Cowrie's 5-minute timer started at login and never reset, so slow uploads were cut off | Fixed upstream in 3.1.12; the pieces were matched to the full file and relabelled ([write-up](panchan.md)) |
 
 ## Still open
 
