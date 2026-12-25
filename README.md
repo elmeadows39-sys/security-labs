@@ -18,9 +18,9 @@ The edge is a dedicated **OPNsense firewall on bare metal (HP Z240)**, which seg
 
 ## Network
 
-![Network Diagram](diagrams/Homelab3.0.png)
+![Network diagram: the OPNsense firewall and managed switch, three Proxmox nodes with their containers and VMs, the household LAN, the IoT network and the honeypot DMZ](diagrams/Homelab4.0.png)
 
-*Diagram 3.0 predates the cluster and the second honeypot; an updated diagram is in progress.*
+*Diagram 4.0, December 2026 ([draw.io source](diagrams/Homelab4.0.drawio)). Thick black lines are trunks that carry every VLAN.*
 
 | Network | Subnet | Purpose |
 |---|---|---|
@@ -108,7 +108,6 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 
 - A second SSD for lab-pve.
 - Connecting the Obsidian clients to the sync server (the laptop has a local vault; the phone is next).
-- An updated network diagram.
 
 ## Planned
 
