@@ -124,6 +124,7 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 - [Z240 Edge Cutover: OPNsense on Dedicated Hardware](docs/z240-edge-cutover.md)
 - [Z240 Cutover Attempt & Edge Router Failure](docs/z240-cutover-and-edge-router-failure.md) (the failed first try)
 - [Router Replacement & the Dual-Homed OPNsense Routing Bug](docs/router-replacement-opnsense-routing.md)
+- [VLAN Migration: Moving a Live Lab Off a Flat Network](docs/vlan-migration.md)
 - [IoT VLAN 20: Isolated Wi-Fi for Smart Devices](docs/iot-vlan20-build.md)
 - [Pi-hole + Unbound: Self-Hosted Recursive DNS](docs/pihole-unbound-setup.md)
 - [Proxmox Backup Server for a 3-Node Cluster](docs/machines/pbs-01/backup-server.md)
