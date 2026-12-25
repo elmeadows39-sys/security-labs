@@ -130,6 +130,7 @@ services:
 
 ## Next
 
-- **Client side, parked on purpose:** Obsidian isn't installed on my laptop yet. The plan is to set it up when the vault folder can also be connected to the Claude desktop app, so the same notes serve me and my AI assistant.
+- **Update (Dec 12):** Obsidian is now on the laptop with a local vault, but it isn't connected to this server yet.
+- **Client side, parked on purpose:** when this was written, Obsidian wasn't installed on my laptop. The plan was to set it up when the vault folder could also be connected to the Claude desktop app, so the same notes serve me and my AI assistant.
 - Then: install the **Self-hosted LiveSync** plugin, point it at `https://obsidian.meadows-lab.com`, set an **end-to-end encryption passphrase** (password manager), and move the phone over with the plugin's Setup URI.
 - Back up the vault before the first sync, and never let a second sync tool (iCloud, OneDrive) touch the same folder.

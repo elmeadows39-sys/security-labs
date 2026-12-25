@@ -1,5 +1,7 @@
 # Cowrie SSH Honeypot Setup
 
+> **Original setup notes (March 2026, flat network, Cowrie 2.9).** Kept as a record of the build. Cowrie was reinstalled on 3.x in October, runs as a systemd service in the DMZ (192.168.30.10), feeds Wazuh and is live on the internet, so everything in the To-Do list below is done. Current state is on the [cowrie-01 page](README.md).
+
 This document covers the installation and configuration of Cowrie, a medium-interaction SSH honeypot, on Proxmox VE as an LXC container.
 
 ---

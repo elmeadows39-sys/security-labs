@@ -1,4 +1,7 @@
 # 4TB External HDD — Partition Layout
+
+> **Original notes (Feb–Mar 2026).** The three partitions are still laid out this way, but the drive now shows up as `/dev/sdc`, the partitions are mounted by UUID, and the host is at 192.168.10.5. Backups moved to Proxmox Backup Server in December, and partition 2 holds Nextcloud's data. Current state is on the [lab-pve page](README.md#external-hdd-4-tb).
+
 **Device:** `/dev/sdb` (4TB External HDD attached to Proxmox host)  
 **Host:** lab-pve (192.168.1.108)  
 **Documented:** 2026-02-25  

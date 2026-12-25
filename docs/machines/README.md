@@ -53,7 +53,7 @@ One page per machine in the lab: what it is, how it's built, how it's monitored 
 | [actual-01](actual-01/) | 110 · pve-node3 | Actual Budget, Homepage, Portainer, small apps | VLAN 10 |
 | [mealie-01](mealie-01/) | 117 · pve-node3 | Mealie recipe manager | VLAN 10 |
 | [obsidian-01](obsidian-01/) | 118 · pve-node3 | CouchDB sync server for Obsidian | VLAN 10 |
-| [habitica-01](habitica-01/) | 119 · pve-node3 | Habitica habit and chore tracker | VLAN 10 |
+| [habitica-01](habitica-01/) | 119 · pve-node3 | Habitica habit and chore tracker (powered off) | VLAN 10 |
 
 ## Retired
 
@@ -62,4 +62,4 @@ One page per machine in the lab: what it is, how it's built, how it's monitored 
 | wireguard-01 (LXC 109) | wg-easy VPN | Replaced by WireGuard built into OPNsense (Nov 2026) |
 | OPNsense VM 111 | Firewall as a Proxmox VM | Replaced by opnsense-01 on dedicated hardware (Oct 2026) |
 | win-server-01 (VM 113) | Windows Server 2019 domain controller for the [AD attack lab](../ad-kerberoasting-lab.md) | Deleted after the lab was documented |
-| kali-02 | Kali Linux attacker VM for the AD lab | Deleted; its VM ID 115 now belongs to homeassistant-01 |
+| kali-01, kali-02 (VM 115) | Kali Linux attacker VMs for the AD lab | Deleted; VM ID 115 now belongs to homeassistant-01 |

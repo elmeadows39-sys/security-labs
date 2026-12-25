@@ -104,6 +104,6 @@ Bigger honeypot platforms handle this kind of failure by restarting automaticall
 
 ## Next
 
-- Review the watchdog's restarts after a few weeks.
-- Change the banners nmap recognizes, one at a time.
+- Review the watchdog's restarts after a few weeks. (**Update:** it restarted the honeypot on its own for the first time on Dec 21.)
+- ~~Change the banners nmap recognizes, one at a time~~ Done Dec 19–21 for SMB and HTTP. MSSQL's version is hard-coded in Dionaea, so nmap can still name port 1433.
 - Watch for anything that isn't WannaCry.

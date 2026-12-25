@@ -7,6 +7,7 @@
 | **OS** | Windows 11 (stays Windows; it isn't a Proxmox node) |
 | **Network** | Household LAN, `192.168.1.170` (DHCP reservation) · switch port 2 |
 | **Location** | Bottom shelf of the rack |
+| **Remote access** | RustDesk by direct IP, allowed only from the LAN and the WireGuard subnet |
 
 ## What it serves
 
@@ -22,7 +23,7 @@ This is the one place the isolated IoT network is allowed to touch a private add
 - An **`IoT_TVs` alias** (the two TVs' reserved addresses) may reach **only this host, only port 32400**.
 - A **reject rule** stops the TVs from trying the house's own public IP. Without it, Plex menus took 30+ seconds while that path timed out.
 - Plex's **LAN Networks** list includes the household, Trusted and IoT subnets, so the TVs stream as **Local** (direct play) instead of Remote.
-- Windows Firewall allows ErsatzTV on the **Private** profile, local subnet only.
+- Windows Firewall allows ErsatzTV on the **Private** profile only, from the household and Trusted networks.
 
 ## Lab roles it has played
 
@@ -36,7 +37,8 @@ This is the one place the isolated IoT network is allowed to touch a private add
 |---|---|---|
 | TVs buffered constantly | Plex treated them as **Remote** (LAN Networks empty) and burned in subtitles | LAN Networks set; the TVs play Local |
 | Plex menus took 30+ seconds on the TVs | The TVs tried the public address first | Reject rule on IoT + a custom server access URL |
-| Laptop couldn't reach ErsatzTV | Windows network profile was Public | Set to Private; firewall rule scoped to the local subnet |
+| Laptop couldn't reach ErsatzTV | No Windows Firewall rule for port 8409 (the network profile was already Private) | Added an inbound rule, scoped to local networks |
+| ErsatzTV still unreachable from the laptop over WireGuard | The rule doesn't include the VPN's subnet | Known fix, not applied yet: add `10.9.0.0/24` to the rule |
 | Plex web playback in the browser fails | Still open (not DNS-rebind; Unbound ruled out) | — |
 
 ## Related

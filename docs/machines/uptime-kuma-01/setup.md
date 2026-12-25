@@ -1,4 +1,7 @@
 # Uptime Kuma Setup
+
+> **Original setup notes (February 2026, flat network, 4 monitors).** Kept as a record of the build. Kuma is now at 192.168.10.10 on VLAN 10, runs on pve-node2 and watches about 28 things. Current state is on the [uptime-kuma-01 page](README.md).
+
 **Date:** 2026-02-22
 **LXC ID:** 103
 **Hostname:** uptime-kuma-01

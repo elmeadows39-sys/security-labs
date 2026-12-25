@@ -1,5 +1,7 @@
 # VirusTotal + File Integrity Monitoring Integration
 
+> **Original write-up (May 2026, addresses from the flat network).** What changed since: in December the integration was limited to [dionaea-01](machines/dionaea-01/README.md) with `<event_location>`, because file changes from every agent were using up the free API's 4 lookups a minute. It now checks every malware sample that honeypot captures. Current state is on the [wazuh-04 page](machines/wazuh-04/README.md#custom-rules).
+
 **Date:** May 10, 2026  
 **Agent:** caddy-01 (LXC 105, Debian 12, 192.168.1.107)  
 **Wazuh Manager:** wazuh-04 (VM 100, 192.168.1.140)

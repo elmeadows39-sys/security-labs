@@ -150,6 +150,8 @@ Fix, in `local_rules.xml` (backup taken first, `wazuh-analysisd -t` to validate,
 
 ## Still Open
 
-- Suricata on the Z240's Intel NICs feeding Wazuh (network-level view of the same attackers).
-- Log retention for Cowrie (logs kept since March, ~275 MB; revisit a 90-day cleanup).
-- Confirm the first upload/download alert reaches Discord and the phone.
+Everything left open here has been finished:
+
+- ~~Suricata on the Z240's Intel NICs feeding Wazuh~~ Done Nov 7.
+- ~~Log retention for Cowrie~~ Done Nov 15: 90 days kept, compressed nightly.
+- ~~Confirm the first upload/download alert reaches Discord and the phone~~ Confirmed Oct 30.

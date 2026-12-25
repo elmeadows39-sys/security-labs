@@ -24,7 +24,7 @@
 
 ## Firewall policy highlights
 
-- **WAN:** private and bogon networks blocked. Inbound only for WireGuard and the honeypot forward.
+- **WAN:** private and bogon networks blocked. Inbound only for WireGuard and the honeypot forwards.
 - **DMZ:** can reach the internet (and the Wazuh ports), nothing private. LAN and Trusted are blocked *from* the DMZ, with two narrow exceptions so Uptime Kuma can health-check each honeypot.
 - **IoT:** DNS to the two Pi-holes only, internet, and one alias rule letting the TVs reach Plex. Everything else private is blocked.
 - **All rules on the new rules engine** (migrated from legacy Nov 7). OPNsense's own SSH server is off.
@@ -56,7 +56,7 @@
 | Oct 29 | Cowrie forwarded to the internet |
 | Nov 1–7 | WireGuard moved in; Suricata on WAN; rules migrated; Suricata → Wazuh |
 | Dec 11 | Rule for Kuma → Dionaea |
-| Dec 13 | 26.7.11 → 26.7.11p1 (Wazuh agent 4.14.11); Dionaea forwarded to the internet |
+| Dec 13 | 26.7.10 → 26.7.11p1 (Wazuh agent 4.14.11); Dionaea forwarded to the internet |
 | Dec 14 | Suricata added on the IoT VLAN; outside port scan confirmed only the honeypot ports are open |
 
 ## Problems hit (and fixes)

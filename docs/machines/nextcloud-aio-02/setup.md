@@ -1,5 +1,7 @@
 # Nextcloud — Setup History & Current State
 
+> **Original setup notes (March 2026, flat network, AIO 12.8).** Kept as a record of the build. "Current" below means March. The VM is now at 192.168.10.90 on VLAN 10, served at `nextcloud.meadows-lab.com`, with the AIO panel at `aio.meadows-lab.com` (no longer by IP). Current state is on the [nextcloud-aio-02 page](README.md).
+
 ## Current Setup (as of March 8, 2026)
 
 **VM:** nextcloud-aio-02 (ID: 106)

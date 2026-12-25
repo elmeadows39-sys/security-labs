@@ -17,7 +17,7 @@
 
 ## Design decisions
 
-- **Cheap hardware, real job.** An old laptop is enough to run two small containers, and its built-in battery acted as a small UPS until the battery wore out.
+- **Cheap hardware, real job.** An old laptop is enough to run two small containers. (Its battery was already worn out, so it doesn't double as a UPS.)
 - **Lid closed, still running.** `logind.conf` ignores the lid switch on battery and on AC.
 - **Containers only.** VT-x is off in this laptop's BIOS. LXCs don't need it, so it hasn't mattered yet.
 - **Access port, no VLAN tagging.** Everything on this node lives in VLAN 10, so the switch port is a plain access port and the bridge stays simple.
@@ -42,7 +42,7 @@
 
 ## Still open
 
-- Replace this node with a desktop that has gigabit Ethernet and room for more RAM. A returned Dell Inspiron 3670 is the leading candidate.
+- Replace this node with one that has gigabit Ethernet and room for more RAM. The current plan is a newer used desktop as the main node, with lab-pve taking over this role.
 
 ## Related
 
