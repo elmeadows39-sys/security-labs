@@ -60,7 +60,7 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 
 **VirusTotal integration:** Wazuh's built-in integration looks up file-integrity events on VirusTotal, but only for **dionaea-01** (`<event_location>`). The free API allows 4 lookups a minute, and sending every host's file changes used about two-thirds of the day's lookups on routine system files.
 
-**Honeypot history:** a script on this VM counts Cowrie and Dionaea activity per day from the alert logs every hour and serves it as a small web page, which the [Homepage dashboard](../actual-01/#homepage-dashboard) shows on its Security tab. New files and repeats of known malware are counted in separate columns, so a busy day of old samples doesn't look like a day of new ones.
+**Honeypot history:** a script on this VM counts Cowrie and Dionaea activity per day from the alert logs every hour and serves it as a small web page, which the [Homepage dashboard](../actual-01/#homepage-dashboard) shows on its Security tab. New files and known malware have separate columns, so old samples don't look like new ones.
 
 ## History
 
@@ -77,7 +77,7 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 | Dec 14 | Honeypot history page |
 | Dec 16 | `vt-auto` replaces the manual `vt-review.py` run; rule 100112 |
 | Dec 18 | VirusTotal integration limited to dionaea-01 (lookups were being rate-limited) |
-| Dec 25 | Rule 100011 for failed downloads; known-malware column on the honeypot history page; known list 86 → 97 after the [Panchan investigation](../cowrie-01/panchan.md) |
+| Dec 25 | Rule 100011 for failed downloads; known-malware column on the honeypot history page; known list at 97, with every Panchan copy labelled ([investigation](../cowrie-01/panchan.md)) |
 
 ## Monitoring & protection
 
