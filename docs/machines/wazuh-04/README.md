@@ -44,6 +44,7 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 | 100005 / 100007 | Cowrie file download / **upload**: malware delivery | **12** |
 | 100006 | Cowrie port-forward / pivot attempt | 8 |
 | 100008 / 100009 | Cowrie repeat of an already-known sample (CDB hash list) | 5 |
+| 100011 | Cowrie download that failed: nothing was captured, so nothing to push | 5 |
 | 100050 | FIM: `/etc/hosts` modified | **12** |
 | 100060 | Silence a rootcheck false positive on OPNsense's FAT `/boot/efi` | 0 |
 | 100070 | Suricata MALWARE / COINMINER / CNC / TROJAN / ATTACK_RESPONSE from the firewall | **10** |
@@ -59,7 +60,7 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 
 **VirusTotal integration:** Wazuh's built-in integration looks up file-integrity events on VirusTotal, but only for **dionaea-01** (`<event_location>`). The free API allows 4 lookups a minute, and sending every host's file changes used about two-thirds of the day's lookups on routine system files.
 
-**Honeypot history:** a script on this VM counts Cowrie and Dionaea activity per day from the alert logs every hour and serves it as a small web page, which the [Homepage dashboard](../actual-01/#homepage-dashboard) shows on its Security tab.
+**Honeypot history:** a script on this VM counts Cowrie and Dionaea activity per day from the alert logs every hour and serves it as a small web page, which the [Homepage dashboard](../actual-01/#homepage-dashboard) shows on its Security tab. New files and repeats of known malware are counted in separate columns, so a busy day of old samples doesn't look like a day of new ones.
 
 ## History
 
@@ -76,6 +77,7 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 | Dec 14 | Honeypot history page |
 | Dec 16 | `vt-auto` replaces the manual `vt-review.py` run; rule 100112 |
 | Dec 18 | VirusTotal integration limited to dionaea-01 (lookups were being rate-limited) |
+| Dec 25 | Rule 100011 for failed downloads; known-malware column on the honeypot history page; known list 86 → 97 after the [Panchan investigation](../cowrie-01/panchan.md) |
 
 ## Monitoring & protection
 
@@ -98,6 +100,7 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 | Hundreds of `/boot/efi` rootcheck alerts | FAT partition false positive on the firewall | Rule 100060 (level 0) |
 | Three Discord alerts per Dionaea capture | The file arrives as `.tmp`, changes, then is renamed | Agent ignores `.tmp$` in syscheck |
 | Disk reading missing from the history table | Rule 100112 first matched `df`'s header line, and the hourly limit hid the real line | Match only the line with the percentage |
+| Failed Cowrie downloads treated as malware deliveries | `file_download.failed` events also matched the download rule (100005, level 12) | Rule 100011 (level 5) catches them |
 | ~2 of 3 VirusTotal lookups refused | Every host's file changes shared one free key (4/min) with `vt-auto` | `<event_location>dionaea-01</event_location>` on the integration |
 
 ## Related
