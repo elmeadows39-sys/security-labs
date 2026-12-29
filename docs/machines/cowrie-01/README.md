@@ -41,13 +41,14 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 | Dec 22 | **3.1.13** deployed (same routine); hostname and custom filesystem carried over |
 | Dec 23 | Kernel version fixed: the two `kernel_*` settings belong under `[shell]`, not `[honeypot]`, so `uname -a` had still been giving the stock answer ([details](fingerprinting.md#correction-dec-23-the-kernel-settings-go-under-shell)) |
 | Dec 25 | Identified the **Panchan** worm: 61 attempts from 57 IPs since Oct 30. 22 files with different hashes turned out to be cut-off copies of it ([write-up](panchan.md)) |
+| Dec 26 | Traced an attacker who tested whether the server was real: passed two checks, failed the third (files don't survive a reconnect) ([write-up](honeypot-check.md)) |
 
 ## Monitoring & protection
 
 | Layer | How |
 |---|---|
 | **SIEM** | Wazuh agent ships Cowrie's JSON log. Custom rules keep logins and commands **recorded but quiet** (level 5) and send **malware delivery to Discord** (downloads 100005 and uploads 100007, level 12). |
-| **Known-sample list** | A Wazuh CDB list of hashes already reviewed (97 so far, Dec 2026). Repeats of a known sample drop to level 5, so Discord only hears about **new** files. |
+| **Known-sample list** | A Wazuh CDB list of hashes already reviewed (98 so far, Dec 2026). Repeats of a known sample drop to level 5, so Discord only hears about **new** files. |
 | **Sample review** | `vt-auto` on the Wazuh server runs every 6 hours: it collects new hashes from the alerts, looks them up on VirusTotal by **hash only** (nothing is uploaded), adds them to the known list with a label and posts a summary to Discord. Files VirusTotal doesn't know are labelled for a manual look. Files never leave the DMZ. |
 | **Uptime** | Uptime Kuma TCP check on 2222, from the one allowed monitoring IP. |
 | **Backups** | Proxmox Backup Server, in lab-pve's job. |

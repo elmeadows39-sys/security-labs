@@ -115,7 +115,7 @@ Both containers showed ~25-second console logins and a flood of AppArmor denials
 ## Monitoring
 - **Uptime Kuma** monitors the lab and alerts to Discord.
 - **Wazuh agents** on both containers (file integrity, log analysis).
-- **Homepage dashboard** shows Pi-hole stats through a dedicated read-only app password.
+- **Homepage dashboard** shows Pi-hole stats through its own app password.
 
 ## Result
 Every device in the house — including isolated IoT devices — is filtered by Pi-hole and resolved recursively by Unbound, with no third-party DNS provider in the chain, a second DNS server on another node, and cache-backed resilience against short upstream failures.

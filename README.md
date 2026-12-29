@@ -111,9 +111,8 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 
 ## Planned
 
-- An off-site backup copy (PBS sync job).
+- An off-site backup copy, encrypted before it leaves the house (PBS sync job).
 - A newer desktop as the main node, with lab-pve taking over from the laptop node (which only has 100 Mb Ethernet).
-- CIS benchmark hardening on the remaining hosts.
 
 ---
 
@@ -128,11 +127,13 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 - [Pi-hole + Unbound: Self-Hosted Recursive DNS](docs/pihole-unbound-setup.md)
 - [Proxmox Backup Server for a 3-Node Cluster](docs/machines/pbs-01/backup-server.md)
 - [Self-Hosted Obsidian Sync (CouchDB + LiveSync)](docs/machines/obsidian-01/livesync.md)
+- [One Dashboard, Many Small Keys: Least Privilege for a Lab Dashboard](docs/homepage-dashboard.md)
 
 **Security**
 - [Cowrie Honeypot Goes Live: First 24 Hours on the Internet](docs/machines/cowrie-01/goes-live.md)
 - [Cowrie vs. the Bots: Honeypot Fingerprinting in the Wild](docs/machines/cowrie-01/fingerprinting.md)
 - [One Worm, 23 Fingerprints: Tracking Panchan Through My Honeypot](docs/machines/cowrie-01/panchan.md)
+- ["REAL or FAKE?": An Attacker Tests My Honeypot](docs/machines/cowrie-01/honeypot-check.md)
 - [Dionaea's First Week on the Internet](docs/machines/dionaea-01/first-week.md)
 - [Active Directory Attack Lab: Brute Force & Kerberoasting](docs/ad-kerberoasting-lab.md)
 - [VirusTotal + File Integrity Monitoring](docs/virustotal-fim-integration.md)
