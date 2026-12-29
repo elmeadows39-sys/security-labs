@@ -22,7 +22,7 @@ The full DNS design, incidents and testing commands are in the **[Pi-hole + Unbo
 
 - **The IoT VLAN can reach only the Pi-holes** on port 53, nothing else private. A smart TV can't use the lab as a resolver.
 - **No SSH.** Password SSH is refused and the only key was retired. The container is managed only from the Proxmox host (`pct enter 101`).
-- **Read-only app password** for the Homepage dashboard widget.
+- **Separate app password** for the Homepage dashboard widget. By default it can't change settings, but it can still edit lists.
 - **The DMZ never uses it.** The honeypots use public resolvers, so they never touch internal DNS.
 
 ## Monitoring & protection

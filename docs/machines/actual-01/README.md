@@ -26,7 +26,7 @@
 
 ## Homepage dashboard
 
-Every widget reads through a **dedicated read-only account or token**: a read-only Wazuh user, a Proxmox API token, a Pi-hole app password, a Home Assistant long-lived token, and Kuma's public status page. The dashboard never holds an admin credential.
+Every widget has its **own limited account or token**: a read-only Wazuh user, a view-only Proxmox API token, a two-privilege OPNsense user, a Pi-hole app password, a token from a non-admin Home Assistant user, and Kuma's public status page. The dashboard holds no admin credential, asks for a password, and keeps its secrets in a root-only file ([write-up](../../homepage-dashboard.md)).
 
 | Tab | What's on it |
 |---|---|
@@ -43,7 +43,7 @@ Each tab has its own color, set in Homepage's `custom.css`, and the page tints t
 - **Small apps are Python standard library + SQLite** behind systemd. No frameworks, nothing to patch but Python.
 - **Moved to pve-node3** (Dec 5) to take load off lab-pve.
 - **`--init` on Homepage**, so its health-check processes get reaped.
-- **Secrets in root-only env files** (e.g. Pushover keys, `chmod 600`).
+- **Secrets in root-only env files** (Pushover keys and every dashboard key, `chmod 600`).
 
 ## Monitoring & protection
 
@@ -63,6 +63,7 @@ Each tab has its own color, set in Homepage's `custom.css`, and the page tints t
 | 26 zombie processes | Homepage's health-check `wget`s never reaped | Recreated with `--init` |
 | Bills ping failed once (HTTP 500) | Actual was briefly unavailable | systemd retry |
 | Portainer login "Origin invalid" behind Caddy | Proxy origin not trusted | `--trusted-origins https://portainer.meadows-lab.com` (scheme required since 2.41) |
+| Dashboard held a Home Assistant admin token and had no login (Dec 26) | Token made from my own account; login added in Homepage 2.0 and never turned on | Non-admin user and token, dashboard login on, keys moved out of `services.yaml` ([write-up](../../homepage-dashboard.md)) |
 | Steps couldn't sync automatically | iOS blocks Health reads while locked | One-tap Home Screen shortcut |
 
 ## Related

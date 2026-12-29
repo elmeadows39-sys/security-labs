@@ -16,7 +16,7 @@
 | **Sensi Lite thermostat** (on the IoT VLAN) | Community "Sensi" integration (cloud, refresh token) | The Sensi Lite has no HomeKit or local API, so a cloud integration is the only route |
 | **Both Roku TVs** (on the IoT VLAN) | Built-in Roku integration (local) | Each TV needs *Control by mobile apps → Network access* set to **Permissive** |
 
-The Homepage dashboard has a **Home** tab with a thermostat card (current, target, mode, running), read through an HA long-lived token.
+The Homepage dashboard has a **Home** tab with a thermostat card (current, target, mode, running), read with a token from a separate non-admin `homepage` user (since Dec 26; [why](../../homepage-dashboard.md)).
 
 ## Design decisions
 
