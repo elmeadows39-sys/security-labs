@@ -7,7 +7,7 @@
 | **OS** | Ubuntu 22.04 LTS |
 | **Resources** | 4 vCPU · 8 GB RAM · 100 GB disk (ssd-thin, discard on) |
 | **Network** | Trusted — VLAN 10, `192.168.10.80` · `https://wazuh.meadows-lab.com` |
-| **Software** | Wazuh **4.14.11** all-in-one: manager, indexer (OpenSearch), dashboard, Filebeat |
+| **Software** | Wazuh **4.14.12** all-in-one: manager, indexer (OpenSearch), dashboard, Filebeat |
 | **Status** | Running · 20 agents, 18 active (Jellyfin's and Habitica's are offline while those guests are off) |
 
 ## Why it exists
@@ -78,6 +78,7 @@ Home Assistant OS doesn't support the agent; it's covered by Kuma and backups in
 | Dec 16 | `vt-auto` replaces the manual `vt-review.py` run; rule 100112 |
 | Dec 18 | VirusTotal integration limited to dionaea-01 (lookups were being rate-limited) |
 | Dec 25 | Rule 100011 for failed downloads; known-malware column on the honeypot history page; known list at 97, with every Panchan copy labelled ([investigation](../cowrie-01/panchan.md)) |
+| Dec 31 | **4.14.12**, server first, then every agent except the firewall's, which updates with its OPNsense plugin |
 
 ## Monitoring & protection
 

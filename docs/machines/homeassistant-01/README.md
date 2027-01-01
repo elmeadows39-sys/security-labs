@@ -4,7 +4,7 @@
 |---|---|
 | **Role** | Smart-home hub. Today it covers the thermostat and both TVs; it's the base for future automations |
 | **Type** | Proxmox VM 115 on `pve-node3` |
-| **OS** | Home Assistant OS 18 (UEFI, q35) |
+| **OS** | Home Assistant OS 19 (UEFI, q35) |
 | **Resources** | 2 vCPU · 4 GB RAM · 32 GB disk |
 | **Network** | Trusted — VLAN 10, `192.168.10.115` (DHCP reservation) · `https://homeassistant.meadows-lab.com` |
 | **Status** | Running since Dec 5, 2026 |

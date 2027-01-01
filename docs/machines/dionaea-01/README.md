@@ -73,7 +73,7 @@ docker run -d --name dionaea --restart unless-stopped --network host \
 
 **Guardrails first.** Before any port was opened:
 - **logrotate** for `dionaea.log`, `dionaea-errors.log` and `dionaea.json` (daily, 7 kept, 200 MB cap, compressed, `copytruncate`).
-- A **daily cleanup** cron that deletes bistreams and captured binaries older than 14 days.
+- A **daily cleanup** cron that deletes bistreams and captured binaries older than 14 days. (Since Dec 31, bistreams are kept for 7 days: one MSSQL brute-force bot was adding about 690 MB of recordings a day. That took the disk from 55% to 39%.)
 - The **SQLite logger turned off** (it grows without limit, and the JSON log already feeds Wazuh).
 - The **disk alert** (rule 100111) and the **capture alert** (realtime FIM + VirusTotal).
 

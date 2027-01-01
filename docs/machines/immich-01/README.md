@@ -6,7 +6,7 @@
 | **Type** | Proxmox VM 114 on `lab-pve` |
 | **OS** | Ubuntu 22.04 LTS |
 | **Resources** | 8 GB RAM · 32 GB system disk (ssd-thin, discard on) · photos on NFS |
-| **Software** | Immich **3.4** (Docker Compose: server, machine learning, PostgreSQL, Redis) + ImmichFrame |
+| **Software** | Immich **4.0** (Docker Compose: server, machine learning, PostgreSQL, Redis) + ImmichFrame |
 | **Network** | Trusted — VLAN 10, `192.168.10.70` · `https://immich.meadows-lab.com` · `https://immichframe.meadows-lab.com` |
 | **Status** | Running |
 
@@ -16,7 +16,7 @@ The original build (VM, Docker and NFS) is in the **[setup guide](setup.md)**.
 
 - **Photos live on the 4 TB HDD** (`/mnt/pve/storage/immich`), NFS-mounted from lab-pve on the same VLAN. The VM disk holds only the OS and containers.
 - **ImmichFrame has its own API key** with only the permissions it needs (read assets, view, read albums, statistics).
-- **Image tag pinned to the major version** (`v3`), so updates are deliberate: `docker compose pull && up -d`.
+- **Image tag pinned to the major version** (`v4`), so updates are deliberate: `docker compose pull && up -d`.
 - **Not on the internet:** the phone backs up at home or over WireGuard.
 
 ## Monitoring & protection
@@ -36,6 +36,7 @@ The original build (VM, Docker and NFS) is in the **[setup guide](setup.md)**.
 | ImmichFrame crash-looped | Config folder owned by root, image runs as uid 1000 | `chown 1000:1000` |
 | Immich wouldn't start on new storage | Each media folder needs a `.immich` marker file | Created them |
 | Some Google Photos videos seemed not to have imported | Never pinned down | Counts and a spot check matched in Dec 2026; one last Google export comes before anything is deleted there |
+| Moving from 3.x to 4.0 (Dec 31) | A major version with its own migration guide | Read the guide first, snapshot, changed the version tag, added the new `/cache` volume. Done in 10 minutes. The optional move from PostgreSQL 14 to 19 is a separate job for later |
 | Videos in one album freeze after ~1 second | Unknown; parked | — |
 
 ## Related
