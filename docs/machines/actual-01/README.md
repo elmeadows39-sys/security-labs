@@ -23,6 +23,7 @@
 | **Steps** | 5011 | steps | Daily steps pushed from Apple Health by an iPhone Shortcut |
 | **Calories** | 5012 | calories | Calories card for the dashboard |
 | **Cyber news** | 5013 | news | Security and AI headlines card |
+| **Bedroom screen** | 5014 | — | Self-written page for a tall monitor: weather, clock, calendar and bills, one line for the lab's health, and a few headlines. It dims at night (Python stdlib, no login, home network only) |
 
 ## Homepage dashboard
 

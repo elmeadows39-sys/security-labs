@@ -7,7 +7,7 @@
 | **OS** | Debian 12 |
 | **Resources** | 1 vCPU · 512 MB RAM · 8 GB disk |
 | **Network** | DMZ — VLAN 30, `192.168.30.10/24` |
-| **Software** | Cowrie **3.1.13** (git install, Python venv, systemd service) |
+| **Software** | Cowrie **3.1.14** (git install, Python venv, systemd service) |
 | **Status** | **Live** — WAN TCP 22 forwarded here since Oct 29, 2026 |
 
 ## Why it exists
@@ -32,7 +32,7 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 | Oct 23 | DMZ isolated from the LAN and Trusted networks |
 | Oct 29 | **Exposed to the internet**: scanners in one minute, a cryptominer in 24 hours ([write-up](goes-live.md)) |
 | Oct 30 | Fresh install on Cowrie 3.x |
-| Nov–Dec | Kept current with each release (3.1.5 → 3.1.13), using a snapshot → upgrade → traffic check → delete-snapshot routine |
+| Nov–Dec | Kept current with each release (3.1.5 → 3.1.14), using a snapshot → upgrade → traffic check → delete-snapshot routine |
 | Dec 6 | Identity changed `svr04` → `web01`; fingerprinting study |
 | Dec 10–13 | Probe counter found a real fingerprint: one bot family's capability test ran `if ! …`, and Cowrie answered `sh: line 1: !: command not found`, so 77% of probing sessions left. Reported upstream ([cowrie/cowrie#40870](https://github.com/cowrie/cowrie/issues/40870)), fixed in the next release |
 | Dec 14 | **3.1.12 deployed**: downloads went from 0–4 a day to 29 the same day. No `!` errors since |
@@ -42,6 +42,7 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 | Dec 23 | Kernel version fixed: the two `kernel_*` settings belong under `[shell]`, not `[honeypot]`, so `uname -a` had still been giving the stock answer ([details](fingerprinting.md#correction-dec-23-the-kernel-settings-go-under-shell)) |
 | Dec 25 | Identified the **Panchan** worm: 61 attempts from 57 IPs since Oct 30. 22 files with different hashes turned out to be cut-off copies of it ([write-up](panchan.md)) |
 | Dec 26 | Traced an attacker who tested whether the server was real: passed two checks, failed the third (files don't survive a reconnect) ([write-up](honeypot-check.md)) |
+| Dec 29 | **3.1.14** deployed (same routine); hostname, kernel string and custom filesystem carried over |
 
 ## Monitoring & protection
 
