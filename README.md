@@ -90,7 +90,7 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 
 ---
 
-## Recently completed (Nov–Dec 2026)
+## Recently completed (Nov 2026 – Jan 2027)
 
 - **3-node Proxmox cluster**, with workloads spread so the monitor and the backups don't live on the host they protect.
 - **Proxmox Backup Server** with a least-privilege token ([write-up](docs/machines/pbs-01/backup-server.md)).
@@ -99,7 +99,7 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 - **Honeypot fingerprinting study:** how bots test whether a shell is real ([write-up](docs/machines/cowrie-01/fingerprinting.md)). A gap it found was reported upstream as [cowrie/cowrie#40870](https://github.com/cowrie/cowrie/issues/40870) and fixed in Cowrie 3.1.12.
 - **Critical-file alerts:** changes to `/etc/passwd`, `shadow`, `sudoers`, `sshd_config` and cron on any agent go to Discord.
 - **Backup failure alerts:** Proxmox VE and PBS post warnings and errors to Discord.
-- **Self-healing honeypot:** a watchdog restarts Dionaea when its SMB listener hangs ([incident](docs/machines/dionaea-01/#incident-smb-listener-hang-dec-17-2026)).
+- **Self-healing honeypot, then the real fix:** a watchdog restarted Dionaea whenever it froze ([incident](docs/machines/dionaea-01/#incident-smb-listener-hang-dec-17-2026)) until the cause turned up: one malformed packet and a one-line patch ([write-up](docs/machines/dionaea-01/freeze.md)).
 - **Suricata → Wazuh**, and **WireGuard moved into OPNsense** (one less container).
 - **Home Assistant**, **Mealie**, **Habitica**, and an **Obsidian sync server** ([write-up](docs/machines/obsidian-01/livesync.md)).
 - **Thin-pool cleanup:** discard + trim took the SSD pool from 82% to 40%.
@@ -135,6 +135,7 @@ The cluster `meadows` has 3 nodes, 3 votes, and runs about 20 guests. Every serv
 - [One Worm, 23 Fingerprints: Tracking Panchan Through My Honeypot](docs/machines/cowrie-01/panchan.md)
 - ["REAL or FAKE?": An Attacker Tests My Honeypot](docs/machines/cowrie-01/honeypot-check.md)
 - [Dionaea's First Week on the Internet](docs/machines/dionaea-01/first-week.md)
+- [The Two-Byte Lie: Why My Honeypot Kept Freezing](docs/machines/dionaea-01/freeze.md)
 - [Active Directory Attack Lab: Brute Force & Kerberoasting](docs/ad-kerberoasting-lab.md)
 - [VirusTotal + File Integrity Monitoring](docs/virustotal-fim-integration.md)
 

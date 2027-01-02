@@ -43,6 +43,7 @@ The original build and the reasons the first manual install was retired are in t
 | VM paused overnight (Nov 8) | The shared SSD pool filled from a forgotten snapshot | Freed space and resumed; same-day snapshot rule |
 | Browser rejected the AIO panel's certificate | AIO's self-signed cert | Served through Caddy at `aio.meadows-lab.com` |
 | AIO kept redirecting to a different address | `AIO_URL` follows the address used when you click "Start containers" | Start containers from the Caddy name |
+| The button to the AIO panel opened AIO's GitHub page instead (Jan 1) | Not found | Stopped AIO's Apache container, logged in to the panel directly with its passphrase, updated, and started the containers from the Caddy name. The button worked again |
 | Contact birthdays didn't update | Only edits made in Nextcloud Contacts feed the birthday calendar | Edit contacts in Nextcloud |
 
 ## Related

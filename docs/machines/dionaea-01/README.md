@@ -7,10 +7,10 @@
 | **OS** | Debian 13 (trixie), kernel 6.12 |
 | **Resources** | 2 vCPU · 2 GB RAM · 16 GB disk (local-lvm) |
 | **Network** | DMZ — VLAN 30, static `192.168.30.11/24` |
-| **Software** | Dionaea (`dinotools/dionaea:nightly`) in Docker |
+| **Software** | Dionaea (`dinotools/dionaea:nightly`) in Docker, with a [one-line patch](freeze.md#the-fix) applied inside the container |
 | **Status** | **Live since Dec 13, 2026** — WAN TCP 21, 23, 80, 445, 1433, 3306 forwarded |
 
-**Write-up:** [Dionaea's First Week on the Internet](first-week.md)
+**Write-ups:** [Dionaea's First Week on the Internet](first-week.md) · [The Two-Byte Lie: Why My Honeypot Kept Freezing](freeze.md)
 
 ## Why it exists
 
@@ -54,7 +54,7 @@ docker run -d --name dionaea --restart unless-stopped --network host \
 | **Self-healing** | A watchdog cron (`/usr/local/bin/dionaea-watchdog`, every 5 minutes) restarts the container when the SMB listener's accept queue is full. See *Incident* below. Each restart is logged to the journal with the tag `dionaea-watchdog`. |
 | **Uptime** | Uptime Kuma TCP check on port 445. A narrow OPNsense rule lets **only** Kuma's IP reach the DMZ on that port, placed above the "Block Trusted → DMZ" rule. |
 | **Backups** | Proxmox Backup Server, in lab-pve's job (every third day). |
-| **Patching** | Debian unattended-upgrades (security). The Dionaea image is a nightly tag, so container updates are done by hand and never auto-pulled. |
+| **Patching** | Debian unattended-upgrades (security). The Dionaea image is a nightly tag, so container updates are done by hand and never auto-pulled. A new container needs the [freeze patch](freeze.md#the-fix) again. |
 
 ## Problems hit (and fixes)
 
@@ -118,7 +118,7 @@ For a listening socket, `Recv-Q` is the number of connections the kernel has com
 
 **When.** After a restart, Dionaea's log held only shutdown messages, all stamped **00:07:28 UTC (19:07 local)**, about an hour before the restart. Dionaea runs on an event loop that caches its clock, so the frozen timestamp points to the loop hanging at about 19:07. Kuma noticed 16 minutes later, once the queue was full.
 
-**Ruled out.** logrotate: it uses `copytruncate`, which never signals the process, and it had last run 19 hours earlier. The real cause could not be found, because logging had been turned down to `warning,error` to stop ~450 MB a day of logs. The most likely candidate is Dionaea's SMB code under constant WannaCry traffic.
+**Ruled out.** logrotate: it uses `copytruncate`, which never signals the process, and it had last run 19 hours earlier. The real cause could not be found, because logging had been turned down to `warning,error` to stop ~450 MB a day of logs. The most likely candidate is Dionaea's SMB code under constant WannaCry traffic. **(Solved Jan 1, 2027: it was the MSSQL code on port 1433. See [the write-up](freeze.md).)**
 
 **Fix.** `docker restart dionaea` brought both queues back to 0. Containment held the whole time: the honeypot is isolated in the DMZ, and a hung listener only means missed captures.
 
@@ -139,7 +139,7 @@ It runs from `/etc/cron.d/dionaea-watchdog` every 5 minutes. In normal operation
 
 Still to do:
 - ~~Disguise the FTP, HTTP and MSSQL banners~~ Done Dec 21 except MSSQL: SMB renamed Dec 19; FTP already answers `220 DiskStation FTP server ready.`; HTTP now serves an nginx welcome page instead of a directory listing. The MSSQL version is hard-coded in Dionaea's `tds.py`, so it stays (nmap can still name port 1433).
-- Review the watchdog's restarts after a few weeks. **First automatic restart: Dec 21, 04:45**, with the 445 queue at 21, on a day with 62,088 connections (52,494 of them MSSQL password guessing on port 1433).
+- ~~Review the watchdog's restarts after a few weeks.~~ Done Jan 1, 2027: at least 12 restarts since Dec 18, cause found and [patched](freeze.md). Watching that the log stays empty. **First automatic restart: Dec 21, 04:45**, with the 445 queue at 21, on a day with 62,088 connections (52,494 of them MSSQL password guessing on port 1433).
 
 ## Related
 

@@ -29,7 +29,7 @@ This is the one place the isolated IoT network is allowed to touch a private add
 
 - **Wired test client for the firewall cutover.** It was the PC on the private cable during the Z240 prep, and the test machine on cutover day ([cutover](../../z240-edge-cutover.md)).
 - **Setup station** for the SweetSpot (Winbox) and for switch and AP firmware uploads.
-- **Possible local-AI box.** The 8 GB GPU is the only one in the house.
+- **Local AI.** Since Jan 1, 2027 it runs a small assistant on the 8 GB GPU, the only one in the house (Ollama with qwen3:8b, Open WebUI). Its voice (Kokoro) runs on the processor, because both together filled the card. It answers from a copy of the lab notes and has no access to the lab itself.
 
 ## Problems hit (and fixes)
 
