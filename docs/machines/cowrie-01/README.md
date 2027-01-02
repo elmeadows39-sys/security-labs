@@ -43,6 +43,7 @@ Cowrie pretends to be a Linux server's SSH. Bots log in, type commands and try t
 | Dec 25 | Identified the **Panchan** worm: 61 attempts from 57 IPs since Oct 30. 22 files with different hashes turned out to be cut-off copies of it ([write-up](panchan.md)) |
 | Dec 26 | Traced an attacker who tested whether the server was real: passed two checks, failed the third (files don't survive a reconnect) ([write-up](honeypot-check.md)) |
 | Dec 29 | **3.1.14** deployed (same routine); hostname, kernel string and custom filesystem carried over |
+| Jan 1 | Telnet turned on inside Cowrie with the same disguise as SSH, tested locally. Not open to the internet yet |
 
 ## Monitoring & protection
 

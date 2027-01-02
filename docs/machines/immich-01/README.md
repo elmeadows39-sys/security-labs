@@ -36,7 +36,8 @@ The original build (VM, Docker and NFS) is in the **[setup guide](setup.md)**.
 | ImmichFrame crash-looped | Config folder owned by root, image runs as uid 1000 | `chown 1000:1000` |
 | Immich wouldn't start on new storage | Each media folder needs a `.immich` marker file | Created them |
 | Some Google Photos videos seemed not to have imported | Never pinned down | Counts and a spot check matched in Dec 2026; one last Google export comes before anything is deleted there |
-| Moving from 3.x to 4.0 (Dec 31) | A major version with its own migration guide | Read the guide first, snapshot, changed the version tag, added the new `/cache` volume. Done in 10 minutes. The optional move from PostgreSQL 14 to 19 is a separate job for later |
+| Moving from 3.x to 4.0 (Dec 31) | A major version with its own migration guide | Read the guide first, snapshot, changed the version tag, added the new `/cache` volume. Done in 10 minutes |
+| Moving the database from PostgreSQL 14 to 19 (Jan 1) | Immich ships a one-time `-upgrade` image for it, but the old image line was pinned by digest | Removed the digest, ran the upgrade image, checked the log and the photos, then switched to the regular PostgreSQL 19 image |
 | Videos in one album freeze after ~1 second | Unknown; parked | — |
 
 ## Related
